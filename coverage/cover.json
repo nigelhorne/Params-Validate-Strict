@@ -4,567 +4,567 @@
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760795.3624,
+         "finish" : 1797279950.44549,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1795760755.74159,
-         "version" : "0.43"
+         "start" : 1797279920.26916,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760755.88078,
+         "finish" : 1797279920.39443,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1795760755.88069,
-         "version" : "0.43"
+         "start" : 1797279920.39424,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760756.15477,
+         "finish" : 1797279920.63691,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/00-load.t",
-         "start" : 1795760756.15386,
-         "version" : "0.43"
+         "start" : 1797279920.63569,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760757.00164,
+         "finish" : 1797279921.31962,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/10-compile.t",
-         "start" : 1795760756.69336,
-         "version" : "0.43"
+         "start" : 1797279921.06017,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760757.28802,
+         "finish" : 1797279921.56122,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/30-basics.t",
-         "start" : 1795760757.27017,
-         "version" : "0.43"
+         "start" : 1797279921.54639,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760757.9736,
+         "finish" : 1797279922.10223,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/40-more.t",
-         "start" : 1795760757.90219,
-         "version" : "0.43"
+         "start" : 1797279922.04452,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760758.79572,
+         "finish" : 1797279922.75682,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/50-even-more.t",
-         "start" : 1795760758.75693,
-         "version" : "0.43"
+         "start" : 1797279922.72778,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760759.51734,
+         "finish" : 1797279923.32672,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/60-most.t",
-         "start" : 1795760759.41792,
-         "version" : "0.43"
+         "start" : 1797279923.24892,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760760.24733,
+         "finish" : 1797279923.89981,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/70-more.t",
-         "start" : 1795760760.23095,
-         "version" : "0.43"
+         "start" : 1797279923.88477,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760760.8487,
+         "finish" : 1797279924.38642,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/alternative.t",
-         "start" : 1795760760.84534,
-         "version" : "0.43"
+         "start" : 1797279924.38293,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760761.43148,
+         "finish" : 1797279924.84648,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/array.t",
-         "start" : 1795760761.4275,
-         "version" : "0.43"
+         "start" : 1797279924.84261,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760762.05002,
+         "finish" : 1797279925.33422,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/bnf.t",
-         "start" : 1795760762.01328,
-         "version" : "0.43"
+         "start" : 1797279925.30813,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760762.63821,
+         "finish" : 1797279925.79289,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/comment-spelling.t",
-         "start" : 1795760762.63803,
-         "version" : "0.43"
+         "start" : 1797279925.79258,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760771.98438,
+         "finish" : 1797279932.1536,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/compile_schema.t",
-         "start" : 1795760762.90213,
-         "version" : "0.43"
+         "start" : 1797279926.021,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760773.70459,
+         "finish" : 1797279933.52305,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/consistency.t",
-         "start" : 1795760772.67454,
-         "version" : "0.43"
+         "start" : 1797279932.69756,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760772.83748,
+         "finish" : 1797279932.86346,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
-         "run" : "/tmp/JbKzfPui67.pl",
-         "start" : 1795760772.83698,
-         "version" : "0.43"
+         "run" : "/tmp/LjpugKWnuT.pl",
+         "start" : 1797279932.86268,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760773.34807,
+         "finish" : 1797279933.25619,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
-         "run" : "/tmp/1aqDT3GUlA.pl",
-         "start" : 1795760773.34678,
-         "version" : "0.43"
+         "run" : "/tmp/MGsdLs5uEx.pl",
+         "start" : 1797279933.25465,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760774.33015,
+         "finish" : 1797279934.01289,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/cross_validation.t",
-         "start" : 1795760774.31526,
-         "version" : "0.43"
+         "start" : 1797279934.00089,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760774.9731,
+         "finish" : 1797279934.52576,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/custom_types.t",
-         "start" : 1795760774.95897,
-         "version" : "0.43"
+         "start" : 1797279934.51436,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760775.59082,
+         "finish" : 1797279935.00427,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/custom_validation.t",
-         "start" : 1795760775.5839,
-         "version" : "0.43"
+         "start" : 1797279934.998,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760776.1891,
+         "finish" : 1797279935.47945,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/default.t",
-         "start" : 1795760776.18756,
-         "version" : "0.43"
+         "start" : 1797279935.47778,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760777.07898,
+         "finish" : 1797279936.16317,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/edge_cases.t",
-         "start" : 1795760776.77474,
-         "version" : "0.43"
+         "start" : 1797279935.92668,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760778.14793,
+         "finish" : 1797279936.94849,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/eof.t",
-         "start" : 1795760778.14773,
-         "version" : "0.43"
+         "start" : 1797279936.9482,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760778.37651,
+         "finish" : 1797279937.13765,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/eol.t",
-         "start" : 1795760778.37633,
-         "version" : "0.43"
+         "start" : 1797279937.13734,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760779.11539,
+         "finish" : 1797279937.70538,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/extended_tests.t",
-         "start" : 1795760778.66737,
-         "version" : "0.43"
+         "start" : 1797279937.36295,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760780.85148,
+         "finish" : 1797279939.01487,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/function.t",
-         "start" : 1795760780.50868,
-         "version" : "0.43"
+         "start" : 1797279938.77734,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760781.96026,
+         "finish" : 1797279939.85986,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/get.t",
-         "start" : 1795760781.95889,
-         "version" : "0.43"
+         "start" : 1797279939.85822,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760782.72622,
+         "finish" : 1797279940.44538,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/integration.t",
-         "start" : 1795760782.5457,
-         "version" : "0.43"
+         "start" : 1797279940.31241,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760783.57257,
+         "finish" : 1797279941.07008,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/logic_reducer.t",
-         "start" : 1795760783.5641,
-         "version" : "0.43"
+         "start" : 1797279941.06304,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760784.19236,
+         "finish" : 1797279941.55235,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/memberof.t",
-         "start" : 1795760784.17565,
-         "version" : "0.43"
+         "start" : 1797279941.53905,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760784.82487,
+         "finish" : 1797279942.05392,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/mutant_killers.t",
-         "start" : 1795760784.80354,
-         "version" : "0.43"
+         "start" : 1797279942.03645,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760785.43208,
+         "finish" : 1797279942.53044,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/names.t",
-         "start" : 1795760785.4213,
-         "version" : "0.43"
+         "start" : 1797279942.5194,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760786.04356,
+         "finish" : 1797279943.00058,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/nested.t",
-         "start" : 1795760786.03476,
-         "version" : "0.43"
+         "start" : 1797279942.9936,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760786.62895,
+         "finish" : 1797279943.46043,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/notmemberof.t",
-         "start" : 1795760786.61749,
-         "version" : "0.43"
+         "start" : 1797279943.45112,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760787.26717,
+         "finish" : 1797279943.95941,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/path.t",
-         "start" : 1795760787.23116,
-         "version" : "0.43"
+         "start" : 1797279943.93092,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760787.8486,
+         "finish" : 1797279944.4086,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/pod-cm.t",
-         "start" : 1795760787.84841,
-         "version" : "0.43"
+         "start" : 1797279944.40828,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760788.07311,
+         "finish" : 1797279944.60081,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/pod-coverage.t",
-         "start" : 1795760788.07292,
-         "version" : "0.43"
+         "start" : 1797279944.60051,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760788.29902,
+         "finish" : 1797279944.79341,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/pod-spelling.t",
-         "start" : 1795760788.29884,
-         "version" : "0.43"
+         "start" : 1797279944.79308,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760788.52176,
+         "finish" : 1797279944.98885,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/pod-synopsis.t",
-         "start" : 1795760788.52159,
-         "version" : "0.43"
+         "start" : 1797279944.98854,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760788.74355,
+         "finish" : 1797279945.18451,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/pod.t",
-         "start" : 1795760788.74337,
-         "version" : "0.43"
+         "start" : 1797279945.18422,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760789.00837,
+         "finish" : 1797279945.41055,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/positional.t",
-         "start" : 1795760789.00654,
-         "version" : "0.43"
+         "start" : 1797279945.4085,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760789.55696,
+         "finish" : 1797279945.8334,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/prereq.t",
-         "start" : 1795760789.55678,
-         "version" : "0.43"
+         "start" : 1797279945.83306,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760789.82447,
+         "finish" : 1797279946.06351,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/semantic_filename.t",
-         "start" : 1795760789.81718,
-         "version" : "0.43"
+         "start" : 1797279946.05715,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760790.36886,
+         "finish" : 1797279946.49417,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/strict.t",
-         "start" : 1795760790.36868,
-         "version" : "0.43"
+         "start" : 1797279946.49387,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760790.63047,
+         "finish" : 1797279946.71803,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/string.t",
-         "start" : 1795760790.62886,
-         "version" : "0.43"
+         "start" : 1797279946.71603,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760791.19174,
+         "finish" : 1797279947.169,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/t_union_type.t",
-         "start" : 1795760791.1785,
-         "version" : "0.43"
+         "start" : 1797279947.15666,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760791.79467,
+         "finish" : 1797279947.64459,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/transform.t",
-         "start" : 1795760791.78305,
-         "version" : "0.43"
+         "start" : 1797279947.63493,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760792.42505,
+         "finish" : 1797279948.15118,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/unicode.t",
-         "start" : 1795760792.39924,
-         "version" : "0.43"
+         "start" : 1797279948.12876,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760793.43665,
+         "finish" : 1797279948.93233,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/unit.t",
-         "start" : 1795760793.02856,
-         "version" : "0.43"
+         "start" : 1797279948.62433,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760794.77607,
+         "finish" : 1797279949.98365,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/validate.t",
-         "start" : 1795760794.77384,
-         "version" : "0.43"
+         "start" : 1797279949.981,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Validates a set of parameters against a schema",
          "dir" : "/home/runner/work/Params-Validate-Strict/Params-Validate-Strict",
-         "finish" : 1795760795.31939,
+         "finish" : 1797279950.40807,
          "name" : "Params-Validate-Strict",
          "perl" : "5.40.5",
          "run" : "t/vars.t",
-         "start" : 1795760795.31919,
-         "version" : "0.43"
+         "start" : 1797279950.40776,
+         "version" : "0.44"
       }
    ],
    "summary" : {
-      "/tmp/1aqDT3GUlA.pl" : {},
-      "/tmp/JbKzfPui67.pl" : {},
+      "/tmp/LjpugKWnuT.pl" : {},
+      "/tmp/MGsdLs5uEx.pl" : {},
       "Total" : {
          "branch" : {
             "covered" : 924,
@@ -574,16 +574,16 @@
             "uncoverable" : 0
          },
          "condition" : {
-            "covered" : 445,
-            "error" : 83,
-            "percentage" : 84.280303030303,
+            "covered" : 444,
+            "error" : 84,
+            "percentage" : 84.0909090909091,
             "total" : 528,
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 982,
-            "error" : 95,
-            "percentage" : 91.1792014856082,
+            "covered" : 983,
+            "error" : 94,
+            "percentage" : 91.272051996286,
             "total" : 1077
          },
          "subroutine" : {
@@ -608,16 +608,16 @@
             "uncoverable" : 0
          },
          "condition" : {
-            "covered" : 439,
-            "error" : 83,
-            "percentage" : 84.0996168582376,
+            "covered" : 438,
+            "error" : 84,
+            "percentage" : 83.9080459770115,
             "total" : 522,
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 917,
-            "error" : 95,
-            "percentage" : 90.6126482213439,
+            "covered" : 918,
+            "error" : 94,
+            "percentage" : 90.7114624505929,
             "total" : 1012
          },
          "subroutine" : {

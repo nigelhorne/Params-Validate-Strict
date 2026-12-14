@@ -293,7 +293,7 @@ a.intra-dot:hover { color: #7700bb; }
 <div class="nav"><a href="../../../../index.html">Index</a>
  <a href="Strict/BNF.pm.html">Next ➡</a></div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
-TER1 (Statement): 90.61%<br>
+TER1 (Statement): 90.71%<br>
 TER2 (Branch): 92.51%<br>
 TER3 (LCSAJ): 100.0% (39/39)<br>
 Approximate LCSAJ segments: 975<br>
@@ -360,11 +360,11 @@ Approximate LCSAJ segments: 975<br>
 </span><span class="">   19: 
 </span><span class="">   20: =head1 VERSION
 </span><span class="">   21: 
-</span><span class="">   22: Version 0.43
+</span><span class="">   22: Version 0.44
 </span><span class="">   23: 
 </span><span class="">   24: =cut
 </span><span class="">   25: 
-</span><span class="">   26: our $VERSION = &#39;0.43&#39;;
+</span><span class="">   26: our $VERSION = &#39;0.44&#39;;
 </span><span class="">   27: 
 </span><span class="">   28: # Recursion depth counter - localised on every entry so it unwinds automatically.
 </span><span class="">   29: # Protects against mutations (or bugs) that turn the pipe-normalisation guard into
@@ -3204,534 +3204,535 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2809: 	# \X matches one extended grapheme cluster; Perl&#39;s Unicode tables are kept
 </span><span class=""> 2810: 	# current with each release, correctly handling ZWJ sequences and emoji
 </span><span class=""> 2811: 	# modifier sequences that Unicode::GCString 2013.10 could not.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2812: 	return scalar(() = $value =~ /\X/g);
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2813: }
-</span><span class=""> 2814: 
-</span><span class=""> 2815: sub _apply_nested_defaults {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2816 → 2819 → 2832</span></span> 2816: 	my ($input, $schema) = @_;
-</span><span class=""> 2817: 	my %result = %$input;
-</span><span class=""> 2818: 
-</span><span class=""> 2819: 	foreach my $key (keys %$schema) {
-</span><span class=""> 2820: 		my $rules = $schema-&gt;{$key};
-</span><span class=""> 2821: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2822: 		if (ref $rules eq &#39;HASH&#39; &amp;&amp; exists $rules-&gt;{default} &amp;&amp; !exists $result{$key}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2823: 			$result{$key} //= $rules-&gt;{default};
-</span><span class=""> 2824: 		}
-</span><span class=""> 2825: 
-</span><span class=""> 2826: 		# Recursively handle nested schema
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2827: 		if((ref $rules eq &#39;HASH&#39;) &amp;&amp; $rules-&gt;{schema} &amp;&amp; (ref $result{$key} eq &#39;HASH&#39;)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2828: 			$result{$key} = _apply_nested_defaults($result{$key}, $rules-&gt;{schema});
-</span><span class=""> 2829: 		}
-</span><span class=""> 2830: 	}
-</span><span class=""> 2831: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2832: 	return \%result;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2833: }
-</span><span class=""> 2834: 
-</span><span class=""> 2835: sub _validate_relationships {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2836 → 2840 → 0</span></span> 2836: 	my ($validated_args, $relationships, $logger, $description) = @_;
-</span><span class=""> 2837: 
-</span><span class=""> 2838: 	return unless ref($relationships) eq &#39;ARRAY&#39;;
-</span><span class=""> 2839: 
-</span><span class=""> 2840: 	foreach my $rel (@$relationships) {
-</span><span class=""> 2841: 		my $type = $rel-&gt;{type} or next;
-</span><span class=""> 2842: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2843: 		if ($type eq &#39;mutually_exclusive&#39;) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2844: 			_validate_mutually_exclusive($validated_args, $rel, $logger, $description);
-</span><span class=""> 2845: 		} elsif ($type eq &#39;required_group&#39;) {
-</span><span class=""> 2846: 			_validate_required_group($validated_args, $rel, $logger, $description);
-</span><span class=""> 2847: 		} elsif ($type eq &#39;conditional_requirement&#39;) {
-</span><span class=""> 2848: 			_validate_conditional_requirement($validated_args, $rel, $logger, $description);
-</span><span class=""> 2849: 		} elsif ($type eq &#39;dependency&#39;) {
-</span><span class=""> 2850: 			_validate_dependency($validated_args, $rel, $logger, $description);
-</span><span class=""> 2851: 		} elsif ($type eq &#39;value_constraint&#39;) {
-</span><span class=""> 2852: 			_validate_value_constraint($validated_args, $rel, $logger, $description);
-</span><span class=""> 2853: 		} elsif ($type eq &#39;value_conditional&#39;) {
-</span><span class=""> 2854: 			_validate_value_conditional($validated_args, $rel, $logger, $description);
-</span><span class=""> 2855: 		} else {
-</span><span class=""> 2856: 			_error($logger, &quot;Unknown relationship type $type&quot;);
-</span><span class=""> 2857: 		}
-</span><span class=""> 2858: 	}
-</span><span class=""> 2859: }
-</span><span class=""> 2860: 
-</span><span class=""> 2861: sub _validate_mutually_exclusive {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2862 → 2869 → 0</span></span> 2862: 	my ($args, $rel, $logger, $description) = @_;
-</span><span class=""> 2863: 
-</span><span class=""> 2864: 	my @params = @{$rel-&gt;{params} || []};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2865: 	return unless @params &gt;= 2;
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2866: 
-</span><span class=""> 2867: 	my @present = grep { _param_defined($args, $_) } @params;
-</span><span class=""> 2868: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2869: 	if (@present &gt; 1) {
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class=""> 2870: 		my $msg = $rel-&gt;{description} || &#39;Cannot specify both &#39; . join(&#39; and &#39;, @present);
-</span><span class=""> 2871: 		_error($logger, &quot;$description: $msg&quot;);
-</span><span class=""> 2872: 	}
-</span><span class=""> 2873: }
-</span><span class=""> 2874: 
-</span><span class=""> 2875: sub _validate_required_group {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2876 → 2883 → 0</span></span> 2876: 	my ($args, $rel, $logger, $description) = @_;
-</span><span class=""> 2877: 
-</span><span class=""> 2878: 	my @params = @{$rel-&gt;{params} || []};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2879: 	return unless @params &gt;= 2;
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2880: 
-</span><span class=""> 2881: 	my @present = grep { _param_defined($args, $_) } @params;
-</span><span class=""> 2882: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2883: 	if (@present == 0) {
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2884: 		my $msg = $rel-&gt;{description} ||
-</span><span class=""> 2885: 			&#39;Must specify at least one of: &#39; . join(&#39;, &#39;, @params);
-</span><span class=""> 2886: 		_error($logger, &quot;$description: $msg&quot;);
-</span><span class=""> 2887: 	}
-</span><span class=""> 2888: }
-</span><span class=""> 2889: 
-</span><span class=""> 2890: sub _validate_conditional_requirement {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2891 → 2897 → 0</span></span> 2891: 	my ($args, $rel, $logger, $description) = @_;
-</span><span class=""> 2892: 
-</span><span class=""> 2893: 	my $if_param = $rel-&gt;{if} or return;
-</span><span class=""> 2894: 	my $then_param = $rel-&gt;{then_required} or return;
-</span><span class=""> 2895: 
-</span><span class=""> 2896: 	# If the condition parameter is present and defined
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2897: 	if (_param_defined($args, $if_param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2898: 		# Check if it&#39;s truthy (for booleans and general values)
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2899: 		if ($args-&gt;{$if_param}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2900: 			# Then the required parameter must also be present
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2901: 			unless (_param_defined($args, $then_param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2902: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param is required&quot;;
-</span><span class=""> 2903: 				_error($logger, &quot;$description: $msg&quot;);
-</span><span class=""> 2904: 			}
-</span><span class=""> 2905: 		}
-</span><span class=""> 2906: 	}
-</span><span class=""> 2907: }
-</span><span class=""> 2908: 
-</span><span class=""> 2909: sub _validate_dependency {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2910 → 2916 → 0</span></span> 2910: 	my ($args, $rel, $logger, $description) = @_;
-</span><span class=""> 2911: 
-</span><span class=""> 2912: 	my $param = $rel-&gt;{param} or return;
-</span><span class=""> 2913: 	my $requires = $rel-&gt;{requires} or return;
-</span><span class=""> 2914: 
-</span><span class=""> 2915: 	# If param is present, requires must also be present
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2916: 	if (_param_defined($args, $param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2917: 		unless (_param_defined($args, $requires)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2918: 			my $msg = $rel-&gt;{description} || &quot;$param requires $requires to be specified&quot;;
-</span><span class=""> 2919: 			_error($logger, &quot;$description: $msg&quot;);
-</span><span class=""> 2920: 		}
-</span><span class=""> 2921: 	}
-</span><span class=""> 2922: }
-</span><span class=""> 2923: 
-</span><span class=""> 2924: sub _validate_value_constraint {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2925 → 2934 → 0</span></span> 2925: 	my ($args, $rel, $logger, $description) = @_;
-</span><span class=""> 2926: 
-</span><span class=""> 2927: 	my $if_param = $rel-&gt;{if} or return;
-</span><span class=""> 2928: 	my $then_param = $rel-&gt;{then} or return;
-</span><span class=""> 2929: 	my $operator = $rel-&gt;{operator} or return;
-</span><span class=""> 2930: 	my $value = $rel-&gt;{value};
-</span><span class=""> 2931: 	return unless defined $value;
-</span><span class=""> 2932: 
-</span><span class=""> 2933: 	# If the condition parameter is present and truthy
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2934: 	if (_param_defined($args, $if_param) &amp;&amp; $args-&gt;{$if_param}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2935: 		# Check if the then parameter exists
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2936: 		if (_param_defined($args, $then_param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2937: 			my $actual = $args-&gt;{$then_param};
-</span><span class=""> 2938: 			my $valid = 0;
-</span><span class=""> 2939: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2940: 			if ($operator eq &#39;==&#39;) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2941: 				$valid = ($actual == $value);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2942: 			} elsif ($operator eq &#39;!=&#39;) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2943: 				$valid = ($actual != $value);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2944: 			} elsif ($operator eq &#39;&lt;&#39;) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2945: 				$valid = ($actual &lt; $value);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2946: 			} elsif ($operator eq &#39;&lt;=&#39;) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2947: 				$valid = ($actual &lt;= $value);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2948: 			} elsif ($operator eq &#39;&gt;&#39;) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2949: 				$valid = ($actual &gt; $value);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2950: 			} elsif ($operator eq &#39;&gt;=&#39;) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2951: 				$valid = ($actual &gt;= $value);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2952: 			}
-</span><span class=""> 2953: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2954: 			unless ($valid) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2955: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param must be $operator $value (got $actual)&quot;;
-</span><span class=""> 2956: 				_error($logger, &quot;$description: $msg&quot;);
-</span><span class=""> 2957: 			}
-</span><span class=""> 2958: 		}
-</span><span class=""> 2959: 	}
-</span><span class=""> 2960: }
-</span><span class=""> 2961: 
-</span><span class=""> 2962: sub _validate_value_conditional {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2963 → 2971 → 0</span></span> 2963: 	my ($args, $rel, $logger, $description) = @_;
-</span><span class=""> 2964: 
-</span><span class=""> 2965: 	my $if_param = $rel-&gt;{if} or return;
-</span><span class=""> 2966: 	my $equals = $rel-&gt;{equals};
-</span><span class=""> 2967: 	my $then_param = $rel-&gt;{then_required} or return;
-</span><span class=""> 2968: 	return unless defined $equals;
-</span><span class=""> 2969: 
-</span><span class=""> 2970: 	# If the parameter has the specific value
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2971: 	if (_param_defined($args, $if_param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2972: 		if ($args-&gt;{$if_param} eq $equals) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2973: 			# Then the required parameter must be present
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2974: 			unless (_param_defined($args, $then_param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2975: 				my $msg = $rel-&gt;{description} ||
-</span><span class=""> 2976: 					&quot;When $if_param equals &#39;$equals&#39;, $then_param is required&quot;;
-</span><span class=""> 2977: 				_error($logger, &quot;$description: $msg&quot;);
-</span><span class=""> 2978: 			}
-</span><span class=""> 2979: 		}
-</span><span class=""> 2980: 	}
-</span><span class=""> 2981: }
-</span><span class=""> 2982: 
-</span><span class=""> 2983: # Emit either the rule&#39;s custom error_msg or the supplied default message.
-</span><span class=""> 2984: # Accepts a list for @default_parts so callers can pass join() fragments
-</span><span class=""> 2985: # without pre-allocating a concatenated string.
-</span><span class=""> 2986: sub _rule_error
-</span><span class=""> 2987: {
-</span><span class=""> 2988: 	my ($logger, $rules, @default_parts) = @_;
-</span><span class=""> 2989: 	_error($logger, $rules-&gt;{&#39;error_msg&#39;} || join(&#39;&#39;, @default_parts));
-</span><span class=""> 2990: }
-</span><span class=""> 2991: 
-</span><span class=""> 2992: # Package-level cache: maps &quot;refaddr(list):mode&quot; -&gt; [weak_list_ref, lookup_hash].
-</span><span class=""> 2993: # Each entry holds a WEAK reference to the original list arrayref alongside the
-</span><span class=""> 2994: # compiled lookup hash.  When the list goes out of scope and is freed, the weak
-</span><span class=""> 2995: # reference becomes undef; the next access detects the stale entry and rebuilds,
-</span><span class=""> 2996: # preventing false cache hits after address reuse.
-</span><span class=""> 2997: my %_pvs_memberof_cache;
-</span><span class=""> 2998: 
-</span><span class=""> 2999: # Return true if $value is present in $list, respecting numeric vs string
-</span><span class=""> 3000: # comparison and the case_sensitive flag.  Used by both memberof and notmemberof.
-</span><span class=""> 3001: # On the first call for a given ($list, mode) pair the lookup hash is built
-</span><span class=""> 3002: # (O(k)); subsequent calls with the same live list object are O(1).
-</span><span class=""> 3003: sub _value_in_list
-</span><span class=""> 3004: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3005 → 3016 → 3021</span></span> 3005: 	my ($value, $list, $type, $case_sensitive) = @_;
-</span><span class=""> 3006: 	my $is_numeric = ($type eq &#39;integer&#39;) || ($type eq &#39;number&#39;) || ($type eq &#39;float&#39;);
-</span><span class=""> 3007: 	my $is_icase   = !$is_numeric &amp;&amp; defined($case_sensitive) &amp;&amp; !$case_sensitive;
-</span><span class=""> 3008: 
-</span><span class=""> 3009: 	# Key combines address and comparison mode so the same list object can be
-</span><span class=""> 3010: 	# cached under multiple modes without collision.
-</span><span class=""> 3011: 	my $ckey = Scalar::Util::refaddr($list) . ($is_numeric ? &#39;n&#39; : $is_icase ? &#39;i&#39; : &#39;s&#39;);
-</span><span class=""> 3012: 	my $entry = $_pvs_memberof_cache{$ckey};
-</span><span class=""> 3013: 
-</span><span class=""> 3014: 	# Stale check: if the weak ref is dead the list was freed and its address
-</span><span class=""> 3015: 	# may have been reused by a different list - discard the cached hash.
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."> 3016: 	if(defined($entry) &amp;&amp; !defined($entry-&gt;[0])) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2812: 	# Before Perl 5.26 the tables split emoji sequences into several clusters.
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2813: 	return scalar(() = $value =~ /\X/g);
+</span><span class=""> 2814: }
+</span><span class=""> 2815: 
+</span><span class=""> 2816: sub _apply_nested_defaults {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2817 → 2820 → 2833</span></span> 2817: 	my ($input, $schema) = @_;
+</span><span class=""> 2818: 	my %result = %$input;
+</span><span class=""> 2819: 
+</span><span class=""> 2820: 	foreach my $key (keys %$schema) {
+</span><span class=""> 2821: 		my $rules = $schema-&gt;{$key};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2822: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2823: 		if (ref $rules eq &#39;HASH&#39; &amp;&amp; exists $rules-&gt;{default} &amp;&amp; !exists $result{$key}) {
+</span><span class=""> 2824: 			$result{$key} //= $rules-&gt;{default};
+</span><span class=""> 2825: 		}
+</span><span class=""> 2826: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2827: 		# Recursively handle nested schema
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2828: 		if((ref $rules eq &#39;HASH&#39;) &amp;&amp; $rules-&gt;{schema} &amp;&amp; (ref $result{$key} eq &#39;HASH&#39;)) {
+</span><span class=""> 2829: 			$result{$key} = _apply_nested_defaults($result{$key}, $rules-&gt;{schema});
+</span><span class=""> 2830: 		}
+</span><span class=""> 2831: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2832: 
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2833: 	return \%result;
+</span><span class=""> 2834: }
+</span><span class=""> 2835: 
+</span><span class=""> 2836: sub _validate_relationships {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2837 → 2841 → 0</span></span> 2837: 	my ($validated_args, $relationships, $logger, $description) = @_;
+</span><span class=""> 2838: 
+</span><span class=""> 2839: 	return unless ref($relationships) eq &#39;ARRAY&#39;;
+</span><span class=""> 2840: 
+</span><span class=""> 2841: 	foreach my $rel (@$relationships) {
+</span><span class=""> 2842: 		my $type = $rel-&gt;{type} or next;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2843: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2844: 		if ($type eq &#39;mutually_exclusive&#39;) {
+</span><span class=""> 2845: 			_validate_mutually_exclusive($validated_args, $rel, $logger, $description);
+</span><span class=""> 2846: 		} elsif ($type eq &#39;required_group&#39;) {
+</span><span class=""> 2847: 			_validate_required_group($validated_args, $rel, $logger, $description);
+</span><span class=""> 2848: 		} elsif ($type eq &#39;conditional_requirement&#39;) {
+</span><span class=""> 2849: 			_validate_conditional_requirement($validated_args, $rel, $logger, $description);
+</span><span class=""> 2850: 		} elsif ($type eq &#39;dependency&#39;) {
+</span><span class=""> 2851: 			_validate_dependency($validated_args, $rel, $logger, $description);
+</span><span class=""> 2852: 		} elsif ($type eq &#39;value_constraint&#39;) {
+</span><span class=""> 2853: 			_validate_value_constraint($validated_args, $rel, $logger, $description);
+</span><span class=""> 2854: 		} elsif ($type eq &#39;value_conditional&#39;) {
+</span><span class=""> 2855: 			_validate_value_conditional($validated_args, $rel, $logger, $description);
+</span><span class=""> 2856: 		} else {
+</span><span class=""> 2857: 			_error($logger, &quot;Unknown relationship type $type&quot;);
+</span><span class=""> 2858: 		}
+</span><span class=""> 2859: 	}
+</span><span class=""> 2860: }
+</span><span class=""> 2861: 
+</span><span class=""> 2862: sub _validate_mutually_exclusive {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2863 → 2870 → 0</span></span> 2863: 	my ($args, $rel, $logger, $description) = @_;
+</span><span class=""> 2864: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2865: 	my @params = @{$rel-&gt;{params} || []};
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2866: 	return unless @params &gt;= 2;
+</span><span class=""> 2867: 
+</span><span class=""> 2868: 	my @present = grep { _param_defined($args, $_) } @params;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2869: 
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class=""> 2870: 	if (@present &gt; 1) {
+</span><span class=""> 2871: 		my $msg = $rel-&gt;{description} || &#39;Cannot specify both &#39; . join(&#39; and &#39;, @present);
+</span><span class=""> 2872: 		_error($logger, &quot;$description: $msg&quot;);
+</span><span class=""> 2873: 	}
+</span><span class=""> 2874: }
+</span><span class=""> 2875: 
+</span><span class=""> 2876: sub _validate_required_group {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2877 → 2884 → 0</span></span> 2877: 	my ($args, $rel, $logger, $description) = @_;
+</span><span class=""> 2878: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2879: 	my @params = @{$rel-&gt;{params} || []};
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2880: 	return unless @params &gt;= 2;
+</span><span class=""> 2881: 
+</span><span class=""> 2882: 	my @present = grep { _param_defined($args, $_) } @params;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2883: 
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2884: 	if (@present == 0) {
+</span><span class=""> 2885: 		my $msg = $rel-&gt;{description} ||
+</span><span class=""> 2886: 			&#39;Must specify at least one of: &#39; . join(&#39;, &#39;, @params);
+</span><span class=""> 2887: 		_error($logger, &quot;$description: $msg&quot;);
+</span><span class=""> 2888: 	}
+</span><span class=""> 2889: }
+</span><span class=""> 2890: 
+</span><span class=""> 2891: sub _validate_conditional_requirement {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2892 → 2898 → 0</span></span> 2892: 	my ($args, $rel, $logger, $description) = @_;
+</span><span class=""> 2893: 
+</span><span class=""> 2894: 	my $if_param = $rel-&gt;{if} or return;
+</span><span class=""> 2895: 	my $then_param = $rel-&gt;{then_required} or return;
+</span><span class=""> 2896: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2897: 	# If the condition parameter is present and defined
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2898: 	if (_param_defined($args, $if_param)) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2899: 		# Check if it&#39;s truthy (for booleans and general values)
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2900: 		if ($args-&gt;{$if_param}) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2901: 			# Then the required parameter must also be present
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2902: 			unless (_param_defined($args, $then_param)) {
+</span><span class=""> 2903: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param is required&quot;;
+</span><span class=""> 2904: 				_error($logger, &quot;$description: $msg&quot;);
+</span><span class=""> 2905: 			}
+</span><span class=""> 2906: 		}
+</span><span class=""> 2907: 	}
+</span><span class=""> 2908: }
+</span><span class=""> 2909: 
+</span><span class=""> 2910: sub _validate_dependency {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2911 → 2917 → 0</span></span> 2911: 	my ($args, $rel, $logger, $description) = @_;
+</span><span class=""> 2912: 
+</span><span class=""> 2913: 	my $param = $rel-&gt;{param} or return;
+</span><span class=""> 2914: 	my $requires = $rel-&gt;{requires} or return;
+</span><span class=""> 2915: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2916: 	# If param is present, requires must also be present
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2917: 	if (_param_defined($args, $param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2918: 		unless (_param_defined($args, $requires)) {
+</span><span class=""> 2919: 			my $msg = $rel-&gt;{description} || &quot;$param requires $requires to be specified&quot;;
+</span><span class=""> 2920: 			_error($logger, &quot;$description: $msg&quot;);
+</span><span class=""> 2921: 		}
+</span><span class=""> 2922: 	}
+</span><span class=""> 2923: }
+</span><span class=""> 2924: 
+</span><span class=""> 2925: sub _validate_value_constraint {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2926 → 2935 → 0</span></span> 2926: 	my ($args, $rel, $logger, $description) = @_;
+</span><span class=""> 2927: 
+</span><span class=""> 2928: 	my $if_param = $rel-&gt;{if} or return;
+</span><span class=""> 2929: 	my $then_param = $rel-&gt;{then} or return;
+</span><span class=""> 2930: 	my $operator = $rel-&gt;{operator} or return;
+</span><span class=""> 2931: 	my $value = $rel-&gt;{value};
+</span><span class=""> 2932: 	return unless defined $value;
+</span><span class=""> 2933: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2934: 	# If the condition parameter is present and truthy
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2935: 	if (_param_defined($args, $if_param) &amp;&amp; $args-&gt;{$if_param}) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2936: 		# Check if the then parameter exists
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2937: 		if (_param_defined($args, $then_param)) {
+</span><span class=""> 2938: 			my $actual = $args-&gt;{$then_param};
+</span><span class=""> 2939: 			my $valid = 0;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2940: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2941: 			if ($operator eq &#39;==&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2942: 				$valid = ($actual == $value);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2943: 			} elsif ($operator eq &#39;!=&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2944: 				$valid = ($actual != $value);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2945: 			} elsif ($operator eq &#39;&lt;&#39;) {
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2946: 				$valid = ($actual &lt; $value);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2947: 			} elsif ($operator eq &#39;&lt;=&#39;) {
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2948: 				$valid = ($actual &lt;= $value);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2949: 			} elsif ($operator eq &#39;&gt;&#39;) {
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2950: 				$valid = ($actual &gt; $value);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2951: 			} elsif ($operator eq &#39;&gt;=&#39;) {
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2952: 				$valid = ($actual &gt;= $value);
+</span><span class=""> 2953: 			}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2954: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2955: 			unless ($valid) {
+</span><span class=""> 2956: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param must be $operator $value (got $actual)&quot;;
+</span><span class=""> 2957: 				_error($logger, &quot;$description: $msg&quot;);
+</span><span class=""> 2958: 			}
+</span><span class=""> 2959: 		}
+</span><span class=""> 2960: 	}
+</span><span class=""> 2961: }
+</span><span class=""> 2962: 
+</span><span class=""> 2963: sub _validate_value_conditional {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2964 → 2972 → 0</span></span> 2964: 	my ($args, $rel, $logger, $description) = @_;
+</span><span class=""> 2965: 
+</span><span class=""> 2966: 	my $if_param = $rel-&gt;{if} or return;
+</span><span class=""> 2967: 	my $equals = $rel-&gt;{equals};
+</span><span class=""> 2968: 	my $then_param = $rel-&gt;{then_required} or return;
+</span><span class=""> 2969: 	return unless defined $equals;
+</span><span class=""> 2970: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2971: 	# If the parameter has the specific value
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2972: 	if (_param_defined($args, $if_param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2973: 		if ($args-&gt;{$if_param} eq $equals) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2974: 			# Then the required parameter must be present
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2975: 			unless (_param_defined($args, $then_param)) {
+</span><span class=""> 2976: 				my $msg = $rel-&gt;{description} ||
+</span><span class=""> 2977: 					&quot;When $if_param equals &#39;$equals&#39;, $then_param is required&quot;;
+</span><span class=""> 2978: 				_error($logger, &quot;$description: $msg&quot;);
+</span><span class=""> 2979: 			}
+</span><span class=""> 2980: 		}
+</span><span class=""> 2981: 	}
+</span><span class=""> 2982: }
+</span><span class=""> 2983: 
+</span><span class=""> 2984: # Emit either the rule&#39;s custom error_msg or the supplied default message.
+</span><span class=""> 2985: # Accepts a list for @default_parts so callers can pass join() fragments
+</span><span class=""> 2986: # without pre-allocating a concatenated string.
+</span><span class=""> 2987: sub _rule_error
+</span><span class=""> 2988: {
+</span><span class=""> 2989: 	my ($logger, $rules, @default_parts) = @_;
+</span><span class=""> 2990: 	_error($logger, $rules-&gt;{&#39;error_msg&#39;} || join(&#39;&#39;, @default_parts));
+</span><span class=""> 2991: }
+</span><span class=""> 2992: 
+</span><span class=""> 2993: # Package-level cache: maps &quot;refaddr(list):mode&quot; -&gt; [weak_list_ref, lookup_hash].
+</span><span class=""> 2994: # Each entry holds a WEAK reference to the original list arrayref alongside the
+</span><span class=""> 2995: # compiled lookup hash.  When the list goes out of scope and is freed, the weak
+</span><span class=""> 2996: # reference becomes undef; the next access detects the stale entry and rebuilds,
+</span><span class=""> 2997: # preventing false cache hits after address reuse.
+</span><span class=""> 2998: my %_pvs_memberof_cache;
+</span><span class=""> 2999: 
+</span><span class=""> 3000: # Return true if $value is present in $list, respecting numeric vs string
+</span><span class=""> 3001: # comparison and the case_sensitive flag.  Used by both memberof and notmemberof.
+</span><span class=""> 3002: # On the first call for a given ($list, mode) pair the lookup hash is built
+</span><span class=""> 3003: # (O(k)); subsequent calls with the same live list object are O(1).
+</span><span class=""> 3004: sub _value_in_list
+</span><span class=""> 3005: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3006 → 3017 → 3022</span></span> 3006: 	my ($value, $list, $type, $case_sensitive) = @_;
+</span><span class=""> 3007: 	my $is_numeric = ($type eq &#39;integer&#39;) || ($type eq &#39;number&#39;) || ($type eq &#39;float&#39;);
+</span><span class=""> 3008: 	my $is_icase   = !$is_numeric &amp;&amp; defined($case_sensitive) &amp;&amp; !$case_sensitive;
+</span><span class=""> 3009: 
+</span><span class=""> 3010: 	# Key combines address and comparison mode so the same list object can be
+</span><span class=""> 3011: 	# cached under multiple modes without collision.
+</span><span class=""> 3012: 	my $ckey = Scalar::Util::refaddr($list) . ($is_numeric ? &#39;n&#39; : $is_icase ? &#39;i&#39; : &#39;s&#39;);
+</span><span class=""> 3013: 	my $entry = $_pvs_memberof_cache{$ckey};
+</span><span class=""> 3014: 
+</span><span class=""> 3015: 	# Stale check: if the weak ref is dead the list was freed and its address
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."> 3016: 	# may have been reused by a different list - discard the cached hash.
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_3016_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class=""> 3017: 		delete $_pvs_memberof_cache{$ckey};
-</span><span class=""> 3018: 		$entry = undef;
-</span><span class=""> 3019: 	}
-</span><span class=""> 3020: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3021 → 3021 → 3038</span></span> 3021: 	unless(defined $entry) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3022: 		my $lookup;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3023: 		if($is_numeric) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3024: 			# Normalise to numeric value so &quot;1&quot; and &quot;1.0&quot; hash identically.
-</span><span class=""> 3025: 			$lookup = { map { ($_ + 0) =&gt; 1 } @{$list} };
-</span><span class=""> 3026: 		} elsif($is_icase) {
-</span><span class=""> 3027: 			$lookup = { map { lc($_) =&gt; 1 } @{$list} };
-</span><span class=""> 3028: 		} else {
-</span><span class=""> 3029: 			$lookup = { map { $_ =&gt; 1 } @{$list} };
-</span><span class=""> 3030: 		}
-</span><span class=""> 3031: 		# Store [weak_ref_to_list, lookup_hash] - weak ref does not prevent GC.
-</span><span class=""> 3032: 		my $weak = $list;
-</span><span class=""> 3033: 		Scalar::Util::weaken($weak);
-</span><span class=""> 3034: 		$_pvs_memberof_cache{$ckey} = [$weak, $lookup];
-</span><span class=""> 3035: 		$entry = $_pvs_memberof_cache{$ckey};
-</span><span class=""> 3036: 	}
-</span><span class=""> 3037: 
-</span><span class=""> 3038: 	my $lookup = $entry-&gt;[1];
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3039: 	return $is_numeric ? exists($lookup-&gt;{$value + 0})
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3040: 	     : $is_icase   ? exists($lookup-&gt;{lc($value)})
-</span><span class=""> 3041: 	     :               exists($lookup-&gt;{$value});
-</span><span class=""> 3042: }
-</span><span class=""> 3043: 
-</span><span class=""> 3044: # Return true when $args-&gt;{$param} is both present (exists) and defined.
-</span><span class=""> 3045: sub _param_defined
-</span><span class=""> 3046: {
-</span><span class=""> 3047: 	my ($args, $param) = @_;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3048: 	return exists($args-&gt;{$param}) &amp;&amp; defined($args-&gt;{$param});
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3049: }
-</span><span class=""> 3050: 
-</span><span class=""> 3051: # Called from code paths that path analysis shows can never run.  If one ever
-</span><span class=""> 3052: # does, fail loudly rather than carry on with undefined behaviour.
-</span><span class=""> 3053: sub _unreachable
-</span><span class=""> 3054: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3055 → 3059 → 3062</span></span> 3055: 	my $logger = shift;
-</span><span class=""> 3056: 	my @call_details = caller(0);
-</span><span class=""> 3057: 	my $message = &#39;BUG: this code should not be reachable.  Please report it to the maintainer&#39;;
-</span><span class=""> 3058: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3059: 	if($logger) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3060: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
-</span><span class=""> 3061: 	}
-</span><span class=""> 3062: 	Carp::croak(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
-</span><span class=""> 3063: }
-</span><span class=""> 3064: 
-</span><span class=""> 3065: # Helper to log error or croak
-</span><span class=""> 3066: sub _error
-</span><span class=""> 3067: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3068 → 3075 → 3078</span></span> 3068: 	my $logger = shift;
-</span><span class=""> 3069: 	my $message = join(&#39;&#39;, @_);
-</span><span class=""> 3070: 	# Strip ASCII control characters to prevent log-injection / CRLF attacks
-</span><span class=""> 3071: 	# when user-supplied values appear in the message.
-</span><span class=""> 3072: 	$message =~ s/[[:cntrl:]]/ /g;
-</span><span class=""> 3073: 
-</span><span class=""> 3074: 	my @call_details = caller(0);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3075: 	if($logger) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3076: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
-</span><span class=""> 3077: 	}
-</span><span class=""> 3078: 	Carp::croak(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
-</span><span class=""> 3079: }
-</span><span class=""> 3080: 
-</span><span class=""> 3081: # Helper to log warning or carp
-</span><span class=""> 3082: sub _warn
-</span><span class=""> 3083: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3084 → 3089 → 0</span></span> 3084: 	my $logger = shift;
-</span><span class=""> 3085: 	my $message = join(&#39;&#39;, @_);
-</span><span class=""> 3086: 	# Strip ASCII control characters to prevent log-injection / CRLF attacks.
-</span><span class=""> 3087: 	$message =~ s/[[:cntrl:]]/ /g;
-</span><span class=""> 3088: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3089: 	if($logger) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3090: 		$logger-&gt;warn(__PACKAGE__, &quot;: $message&quot;);
-</span><span class=""> 3091: 	} else {
-</span><span class=""> 3092: 		Carp::carp(__PACKAGE__, &quot;: $message&quot;);
-</span><span class=""> 3093: 	}
-</span><span class=""> 3094: }
-</span><span class=""> 3095: 
-</span><span class=""> 3096: =head1 AUTHOR
-</span><span class=""> 3097: 
-</span><span class=""> 3098: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
-</span><span class=""> 3099: 
-</span><span class=""> 3100: =encoding utf-8
-</span><span class=""> 3101: 
-</span><span class=""> 3102: =head1 FORMAL SPECIFICATION
-</span><span class=""> 3103: 
-</span><span class=""> 3104:     [PARAM_NAME, VALUE, TYPE_NAME, CONSTRAINT_VALUE]
-</span><span class=""> 3105: 
-</span><span class=""> 3106:     ValidationRule ::= SimpleType | ComplexRule | UnionType
-</span><span class=""> 3107: 
-</span><span class=""> 3108:     SimpleType ::= string | integer | number | float | boolean | scalar
-</span><span class=""> 3109:                | scalarref | stringref | arrayref | hashref | coderef
-</span><span class=""> 3110:                | object | void | regex | handle
-</span><span class=""> 3111:                | arraylike | hashlike | codelike | invocant
-</span><span class=""> 3112: 
-</span><span class=""> 3113:     UnionType ::= seq SimpleType    -- at least two members; written as type =&gt; [&#39;a&#39;, &#39;b&#39;]
-</span><span class=""> 3114: 
-</span><span class=""> 3115:     ComplexRule == [
-</span><span class=""> 3116:         type: SimpleType | UnionType;
-</span><span class=""> 3117:         min: &acirc;&#132;&#149;&acirc;&#130;&#129;;
-</span><span class=""> 3118:         max: &acirc;&#132;&#149;&acirc;&#130;&#129;;
-</span><span class=""> 3119:         optional: &eth;&#157;&#148;&sup1;;
-</span><span class=""> 3120:         matches: REGEX;
-</span><span class=""> 3121:         regex: REGEX;
-</span><span class=""> 3122:         nomatch: REGEX;
-</span><span class=""> 3123:         memberof: seq VALUE;
-</span><span class=""> 3124:         enum: seq VALUE;
-</span><span class=""> 3125:         values: seq VALUE;
-</span><span class=""> 3126:         notmemberof: seq VALUE;
-</span><span class=""> 3127:         callback: FUNCTION;
-</span><span class=""> 3128:         isa: TYPE_NAME;
-</span><span class=""> 3129:         does: ROLE_NAME;
-</span><span class=""> 3130:         can: METHOD_NAME | seq METHOD_NAME;
-</span><span class=""> 3131:         classisa: TYPE_NAME;
-</span><span class=""> 3132:         subclass: TYPE_NAME;
-</span><span class=""> 3133:         classdoes: ROLE_NAME;
-</span><span class=""> 3134:         classcan: METHOD_NAME | seq METHOD_NAME;
-</span><span class=""> 3135:         element_isa: TYPE_NAME;
-</span><span class=""> 3136:         needs: PARAM_NAME | seq PARAM_NAME;
-</span><span class=""> 3137:         driver: TYPE_NAME;
-</span><span class=""> 3138:         semantic: &#39;unix_timestamp&#39; | &#39;identifier&#39; | &#39;class_name&#39; | &#39;filename&#39;;
-</span><span class=""> 3139:         aliases: seq PARAM_NAME;
-</span><span class=""> 3140:         slurp: &eth;&#157;&#148;&sup1;;
-</span><span class=""> 3141:         position: &acirc;&#132;&#149;&acirc;&#130;&#128;;
-</span><span class=""> 3142:         default: VALUE;
-</span><span class=""> 3143:         transform: FUNCTION;
-</span><span class=""> 3144:         error_msg: STRING
-</span><span class=""> 3145:     ]
-</span><span class=""> 3146: 
-</span><span class=""> 3147:     Schema == PARAM_NAME &acirc;&#135;&cedil; ValidationRule
-</span><span class=""> 3148: 
-</span><span class=""> 3149:     Arguments == PARAM_NAME &acirc;&#135;&cedil; VALUE
-</span><span class=""> 3150: 
-</span><span class=""> 3151:     ValidatedResult == PARAM_NAME &acirc;&#135;&cedil; VALUE
-</span><span class=""> 3152: 
-</span><span class=""> 3153:     &acirc;&#136;&#128; rule: ComplexRule &acirc;&#128;&cent;
-</span><span class=""> 3154:       rule.min &acirc;&#137;&curren; rule.max &acirc;&#136;&sect;
-</span><span class=""> 3155:       &Acirc;&not;((rule.memberof &acirc;&#136;&uml; rule.enum &acirc;&#136;&uml; rule.values) &acirc;&#136;&sect; rule.min) &acirc;&#136;&sect;
-</span><span class=""> 3156:       &Acirc;&not;((rule.memberof &acirc;&#136;&uml; rule.enum &acirc;&#136;&uml; rule.values) &acirc;&#136;&sect; rule.max) &acirc;&#136;&sect;
-</span><span class=""> 3157:       &Acirc;&not;(rule.notmemberof &acirc;&#136;&sect; rule.min) &acirc;&#136;&sect;
-</span><span class=""> 3158:       &Acirc;&not;(rule.notmemberof &acirc;&#136;&sect; rule.max)
-</span><span class=""> 3159: 
-</span><span class=""> 3160:     &acirc;&#136;&#128; schema: Schema; args: Arguments &acirc;&#128;&cent;
-</span><span class=""> 3161:       dom(validate_strict(schema, args)) &acirc;&#138;&#134; dom(schema) &acirc;&#136;&ordf; dom(args)
-</span><span class=""> 3162: 
-</span><span class=""> 3163:     validate_strict: Schema &Atilde;&#151; Arguments &acirc;&#134;&#146; ValidatedResult
-</span><span class=""> 3164: 
-</span><span class=""> 3165:     &acirc;&#136;&#128; schema: Schema; args: Arguments &acirc;&#128;&cent;
-</span><span class=""> 3166:       let result == validate_strict(schema, args) &acirc;&#128;&cent;
-</span><span class=""> 3167:         (&acirc;&#136;&#128; name: dom(schema) &acirc;&#136;&copy; dom(args) &acirc;&#128;&cent;
-</span><span class=""> 3168:           name &acirc;&#136;&#136; dom(result) &acirc;&#135;&#146;
-</span><span class=""> 3169:           type_matches(result(name), schema(name))) &acirc;&#136;&sect;
-</span><span class=""> 3170:         (&acirc;&#136;&#128; name: dom(schema) &acirc;&#128;&cent;
-</span><span class=""> 3171:           &Acirc;&not;optional(schema(name)) &acirc;&#135;&#146; name &acirc;&#136;&#136; dom(args))
-</span><span class=""> 3172: 
-</span><span class=""> 3173:     type_matches: VALUE &Atilde;&#151; ValidationRule &acirc;&#134;&#146; &eth;&#157;&#148;&sup1;
-</span><span class=""> 3174: 
-</span><span class=""> 3175: =head1 EXAMPLE
-</span><span class=""> 3176: 
-</span><span class=""> 3177:     use Params::Get;
-</span><span class=""> 3178:     use Params::Validate::Strict;
-</span><span class=""> 3179: 
-</span><span class=""> 3180:     sub where_am_i
-</span><span class=""> 3181:     {
-</span><span class=""> 3182:         my $params = Params::Validate::Strict::validate_strict({
-</span><span class=""> 3183:             args =&gt; Params::Get::get_params(undef, \@_),
-</span><span class=""> 3184: 	    description =&gt; &#39;Print a string of latitude and longitude&#39;,
-</span><span class=""> 3185: 	    error_msg =&gt; &#39;Latitude is a number between +/- 90, longitude is a number between +/- 180&#39;,
-</span><span class=""> 3186:             members =&gt; {
-</span><span class=""> 3187:                 &#39;latitude&#39; =&gt; {
-</span><span class=""> 3188:                     type =&gt; &#39;number&#39;,
-</span><span class=""> 3189:                     min =&gt; -90,
-</span><span class=""> 3190:                     max =&gt; 90
-</span><span class=""> 3191:                 }, &#39;longitude&#39; =&gt; {
-</span><span class=""> 3192:                     type =&gt; &#39;number&#39;,
-</span><span class=""> 3193:                     min =&gt; -180,
-</span><span class=""> 3194:                     max =&gt; 180
-</span><span class=""> 3195:                 }
-</span><span class=""> 3196:             }
-</span><span class=""> 3197:         });
-</span><span class=""> 3198: 
-</span><span class=""> 3199:         print &#39;You are at &#39;, $params-&gt;{&#39;latitude&#39;}, &#39;, &#39;, $params-&gt;{&#39;longitude&#39;}, &quot;\n&quot;;
-</span><span class=""> 3200:     }
-</span><span class=""> 3201: 
-</span><span class=""> 3202:     where_am_i({ latitude =&gt; 3.14, longitude =&gt; -155 });
-</span><span class=""> 3203: 
-</span><span class=""> 3204: =head1 BUGS
-</span><span class=""> 3205: 
-</span><span class=""> 3206: Known limitations:
-</span><span class=""> 3207: 
-</span><span class=""> 3208: =over 4
-</span><span class=""> 3209: 
-</span><span class=""> 3210: =item * C&lt;semantic =E&lt;gt&gt; &#39;filename&#39;&gt; checks for a single path component only.
-</span><span class=""> 3211: It does not reject characters that are illegal only on some platforms,
-</span><span class=""> 3212: such as C&lt;:&gt; or C&lt;\&gt; on Windows, and does not check that the file exists.
-</span><span class=""> 3213: 
-</span><span class=""> 3214: =item * C&lt;classisa&gt;, C&lt;subclass&gt;, C&lt;classdoes&gt; and C&lt;classcan&gt; require the class to be loaded already;
-</span><span class=""> 3215: use C&lt;driver&gt; to load it first.
-</span><span class=""> 3216: 
-</span><span class=""> 3217: =item * Grammars passed to C&lt;bnf&gt; are cached for the life of the process and never evicted.
-</span><span class=""> 3218: 
-</span><span class=""> 3219: =back
-</span><span class=""> 3220: 
-</span><span class=""> 3221: Please report any other bugs as described in L&lt;/SUPPORT&gt;.
-</span><span class=""> 3222: 
-</span><span class=""> 3223: =head1 SECURITY
-</span><span class=""> 3224: 
-</span><span class=""> 3225: =head2 Taint mode
-</span><span class=""> 3226: 
-</span><span class=""> 3227: This module does B&lt;not&gt; untaint its return values.
-</span><span class=""> 3228: When running under Perl&#39;s taint mode (C&lt;-T&gt;), any value that was derived from
-</span><span class=""> 3229: tainted external input (C&lt;$ENV{}&gt;, C&lt;STDIN&gt;, etc.) will remain tainted in the
-</span><span class=""> 3230: validated result, even if the module accepted it.
-</span><span class=""> 3231: Callers that require untainted values must perform their own regex capture after
-</span><span class=""> 3232: validation, for example:
-</span><span class=""> 3233: 
-</span><span class=""> 3234:     my $validated = validate_strict(%args);
-</span><span class=""> 3235:     my ($safe_name) = ($validated-&gt;{name} =~ /\A([\w\s]+)\z/);
-</span><span class=""> 3236: 
-</span><span class=""> 3237: =head2 User-supplied regex patterns
-</span><span class=""> 3238: 
-</span><span class=""> 3239: The C&lt;matches&gt; rule accepts pre-compiled C&lt;qr//&gt; objects supplied by the caller.
-</span><span class=""> 3240: A pathologically constructed pattern (e.g. C&lt;qr/(a+)+b/&gt;) can cause catastrophic
-</span><span class=""> 3241: backtracking and peg a CPU core when matched against a hostile input value.
-</span><span class=""> 3242: Use possessive quantifiers (C&lt;++&gt;) or atomic groups (C&lt;&lt; (?&gt;...) &gt;&gt;) in any
-</span><span class=""> 3243: C&lt;matches&gt; pattern that will be applied to untrusted data.
-</span><span class=""> 3244: 
-</span><span class=""> 3245: =head2 Error message content
-</span><span class=""> 3246: 
-</span><span class=""> 3247: Error and warning messages produced by this module may include the parameter
-</span><span class=""> 3248: value supplied by the caller.
-</span><span class=""> 3249: The module strips ASCII control characters (including CR and LF) from all
-</span><span class=""> 3250: messages before passing them to the logger or croaking, to prevent log-injection
-</span><span class=""> 3251: and HTTP response-splitting attacks.
-</span><span class=""> 3252: Callers should nevertheless apply their own output encoding before including any
-</span><span class=""> 3253: validated value in an HTTP response, HTML page, or structured log entry.
-</span><span class=""> 3254: 
-</span><span class=""> 3255: =head1 SEE ALSO
-</span><span class=""> 3256: 
-</span><span class=""> 3257: =over 4
-</span><span class=""> 3258: 
-</span><span class=""> 3259: =item * L&lt;Test Dashboard|https://nigelhorne.github.io/Params-Validate-Strict/coverage/&gt;
-</span><span class=""> 3260: 
-</span><span class=""> 3261: =item * L&lt;Data::Processor&gt;
-</span><span class=""> 3262: 
-</span><span class=""> 3263: =item * L&lt;Params::Get&gt;
-</span><span class=""> 3264: 
-</span><span class=""> 3265: =item * L&lt;Params::Smart&gt;
-</span><span class=""> 3266: 
-</span><span class=""> 3267: This is where the ideas for C&lt;aliases&gt;, C&lt;slurp&gt; and C&lt;compile_schema&gt; came from.
-</span><span class=""> 3268: 
-</span><span class=""> 3269: =item * L&lt;Params::Util&gt;
-</span><span class=""> 3270: 
-</span><span class=""> 3271: This is where the ideas for C&lt;regex&gt;, C&lt;handle&gt;, C&lt;arraylike&gt;, C&lt;hashlike&gt;, C&lt;codelike&gt;, C&lt;invocant&gt; came from.
-</span><span class=""> 3272: 
-</span><span class=""> 3273: =item * L&lt;Params::SomeUtil&gt;
-</span><span class=""> 3274: 
-</span><span class=""> 3275: A maintained fork of L&lt;Params::Util&gt; 1.07 with bug fixes.  The same type-predicate ideas apply.
-</span><span class=""> 3276: 
-</span><span class=""> 3277: =item * L&lt;Params::Validate&gt;
-</span><span class=""> 3278: 
-</span><span class=""> 3279: =item * L&lt;Return::Set&gt;
-</span><span class=""> 3280: 
-</span><span class=""> 3281: =item * L&lt;App::Test::Generator&gt;
-</span><span class=""> 3282: 
-</span><span class=""> 3283: =back
-</span><span class=""> 3284: 
-</span><span class=""> 3285: =head1 SUPPORT
-</span><span class=""> 3286: 
-</span><span class=""> 3287: This module is provided as-is without any warranty.
-</span><span class=""> 3288: 
-</span><span class=""> 3289: Please report any bugs or feature requests to C&lt;bug-params-validate-strict at rt.cpan.org&gt;,
-</span><span class=""> 3290: or through the web interface at
-</span><span class=""> 3291: L&lt;http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Params-Validate-Strict&gt;.
-</span><span class=""> 3292: I will be notified, and then you&#39;ll
-</span><span class=""> 3293: automatically be notified of progress on your bug as I make changes.
-</span><span class=""> 3294: 
-</span><span class=""> 3295: You can find documentation for this module with the perldoc command.
-</span><span class=""> 3296: 
-</span><span class=""> 3297:     perldoc Params::Validate::Strict
-</span><span class=""> 3298: 
-</span><span class=""> 3299: You can also look for information at:
-</span><span class=""> 3300: 
-</span><span class=""> 3301: =over 4
-</span><span class=""> 3302: 
-</span><span class=""> 3303: =item * MetaCPAN
-</span><span class=""> 3304: 
-</span><span class=""> 3305: L&lt;https://metacpan.org/dist/Params-Validate-Strict&gt;
-</span><span class=""> 3306: 
-</span><span class=""> 3307: =item * RT: CPAN&#39;s request tracker
-</span><span class=""> 3308: 
-</span><span class=""> 3309: L&lt;https://rt.cpan.org/NoAuth/Bugs.html?Dist=Params-Validate-Strict&gt;
-</span><span class=""> 3310: 
-</span><span class=""> 3311: =item * CPAN Testers&#39; Matrix
-</span><span class=""> 3312: 
-</span><span class=""> 3313: L&lt;http://matrix.cpantesters.org/?dist=Params-Validate-Strict&gt;
-</span><span class=""> 3314: 
-</span><span class=""> 3315: =item * CPAN Testers Dependencies
-</span><span class=""> 3316: 
-</span><span class=""> 3317: L&lt;http://deps.cpantesters.org/?module=Params::Validate::Strict&gt;
-</span><span class=""> 3318: 
-</span><span class=""> 3319: =back
-</span><span class=""> 3320: 
-</span><span class=""> 3321: =head1 LICENSE AND COPYRIGHT
-</span><span class=""> 3322: 
-</span><span class=""> 3323: Copyright 2025-2026 Nigel Horne.
-</span><span class=""> 3324: 
-</span><span class=""> 3325: This program is released under the following licence: GPL2.
-</span><span class=""> 3326: If you use it,
-</span><span class=""> 3327: please let me know.
-</span><span class=""> 3328: 
-</span><span class=""> 3329: =cut
-</span><span class=""> 3330: 
-</span><span class=""> 3331: 1;
-</span><span class=""> 3332: 
-</span><span class=""> 3333: __END__
+<span class=""> 3017: 	if(defined($entry) &amp;&amp; !defined($entry-&gt;[0])) {
+</span><span class=""> 3018: 		delete $_pvs_memberof_cache{$ckey};
+</span><span class=""> 3019: 		$entry = undef;
+</span><span class=""> 3020: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3021: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3022 → 3022 → 3039</span></span> 3022: 	unless(defined $entry) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3023: 		my $lookup;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3024: 		if($is_numeric) {
+</span><span class=""> 3025: 			# Normalise to numeric value so &quot;1&quot; and &quot;1.0&quot; hash identically.
+</span><span class=""> 3026: 			$lookup = { map { ($_ + 0) =&gt; 1 } @{$list} };
+</span><span class=""> 3027: 		} elsif($is_icase) {
+</span><span class=""> 3028: 			$lookup = { map { lc($_) =&gt; 1 } @{$list} };
+</span><span class=""> 3029: 		} else {
+</span><span class=""> 3030: 			$lookup = { map { $_ =&gt; 1 } @{$list} };
+</span><span class=""> 3031: 		}
+</span><span class=""> 3032: 		# Store [weak_ref_to_list, lookup_hash] - weak ref does not prevent GC.
+</span><span class=""> 3033: 		my $weak = $list;
+</span><span class=""> 3034: 		Scalar::Util::weaken($weak);
+</span><span class=""> 3035: 		$_pvs_memberof_cache{$ckey} = [$weak, $lookup];
+</span><span class=""> 3036: 		$entry = $_pvs_memberof_cache{$ckey};
+</span><span class=""> 3037: 	}
+</span><span class=""> 3038: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3039: 	my $lookup = $entry-&gt;[1];
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3040: 	return $is_numeric ? exists($lookup-&gt;{$value + 0})
+</span><span class=""> 3041: 	     : $is_icase   ? exists($lookup-&gt;{lc($value)})
+</span><span class=""> 3042: 	     :               exists($lookup-&gt;{$value});
+</span><span class=""> 3043: }
+</span><span class=""> 3044: 
+</span><span class=""> 3045: # Return true when $args-&gt;{$param} is both present (exists) and defined.
+</span><span class=""> 3046: sub _param_defined
+</span><span class=""> 3047: {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3048: 	my ($args, $param) = @_;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3049: 	return exists($args-&gt;{$param}) &amp;&amp; defined($args-&gt;{$param});
+</span><span class=""> 3050: }
+</span><span class=""> 3051: 
+</span><span class=""> 3052: # Called from code paths that path analysis shows can never run.  If one ever
+</span><span class=""> 3053: # does, fail loudly rather than carry on with undefined behaviour.
+</span><span class=""> 3054: sub _unreachable
+</span><span class=""> 3055: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3056 → 3060 → 3063</span></span> 3056: 	my $logger = shift;
+</span><span class=""> 3057: 	my @call_details = caller(0);
+</span><span class=""> 3058: 	my $message = &#39;BUG: this code should not be reachable.  Please report it to the maintainer&#39;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3059: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3060: 	if($logger) {
+</span><span class=""> 3061: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
+</span><span class=""> 3062: 	}
+</span><span class=""> 3063: 	Carp::croak(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
+</span><span class=""> 3064: }
+</span><span class=""> 3065: 
+</span><span class=""> 3066: # Helper to log error or croak
+</span><span class=""> 3067: sub _error
+</span><span class=""> 3068: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3069 → 3076 → 3079</span></span> 3069: 	my $logger = shift;
+</span><span class=""> 3070: 	my $message = join(&#39;&#39;, @_);
+</span><span class=""> 3071: 	# Strip ASCII control characters to prevent log-injection / CRLF attacks
+</span><span class=""> 3072: 	# when user-supplied values appear in the message.
+</span><span class=""> 3073: 	$message =~ s/[[:cntrl:]]/ /g;
+</span><span class=""> 3074: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3075: 	my @call_details = caller(0);
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3076: 	if($logger) {
+</span><span class=""> 3077: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
+</span><span class=""> 3078: 	}
+</span><span class=""> 3079: 	Carp::croak(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
+</span><span class=""> 3080: }
+</span><span class=""> 3081: 
+</span><span class=""> 3082: # Helper to log warning or carp
+</span><span class=""> 3083: sub _warn
+</span><span class=""> 3084: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3085 → 3090 → 0</span></span> 3085: 	my $logger = shift;
+</span><span class=""> 3086: 	my $message = join(&#39;&#39;, @_);
+</span><span class=""> 3087: 	# Strip ASCII control characters to prevent log-injection / CRLF attacks.
+</span><span class=""> 3088: 	$message =~ s/[[:cntrl:]]/ /g;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3089: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3090: 	if($logger) {
+</span><span class=""> 3091: 		$logger-&gt;warn(__PACKAGE__, &quot;: $message&quot;);
+</span><span class=""> 3092: 	} else {
+</span><span class=""> 3093: 		Carp::carp(__PACKAGE__, &quot;: $message&quot;);
+</span><span class=""> 3094: 	}
+</span><span class=""> 3095: }
+</span><span class=""> 3096: 
+</span><span class=""> 3097: =head1 AUTHOR
+</span><span class=""> 3098: 
+</span><span class=""> 3099: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
+</span><span class=""> 3100: 
+</span><span class=""> 3101: =encoding utf-8
+</span><span class=""> 3102: 
+</span><span class=""> 3103: =head1 FORMAL SPECIFICATION
+</span><span class=""> 3104: 
+</span><span class=""> 3105:     [PARAM_NAME, VALUE, TYPE_NAME, CONSTRAINT_VALUE]
+</span><span class=""> 3106: 
+</span><span class=""> 3107:     ValidationRule ::= SimpleType | ComplexRule | UnionType
+</span><span class=""> 3108: 
+</span><span class=""> 3109:     SimpleType ::= string | integer | number | float | boolean | scalar
+</span><span class=""> 3110:                | scalarref | stringref | arrayref | hashref | coderef
+</span><span class=""> 3111:                | object | void | regex | handle
+</span><span class=""> 3112:                | arraylike | hashlike | codelike | invocant
+</span><span class=""> 3113: 
+</span><span class=""> 3114:     UnionType ::= seq SimpleType    -- at least two members; written as type =&gt; [&#39;a&#39;, &#39;b&#39;]
+</span><span class=""> 3115: 
+</span><span class=""> 3116:     ComplexRule == [
+</span><span class=""> 3117:         type: SimpleType | UnionType;
+</span><span class=""> 3118:         min: &acirc;&#132;&#149;&acirc;&#130;&#129;;
+</span><span class=""> 3119:         max: &acirc;&#132;&#149;&acirc;&#130;&#129;;
+</span><span class=""> 3120:         optional: &eth;&#157;&#148;&sup1;;
+</span><span class=""> 3121:         matches: REGEX;
+</span><span class=""> 3122:         regex: REGEX;
+</span><span class=""> 3123:         nomatch: REGEX;
+</span><span class=""> 3124:         memberof: seq VALUE;
+</span><span class=""> 3125:         enum: seq VALUE;
+</span><span class=""> 3126:         values: seq VALUE;
+</span><span class=""> 3127:         notmemberof: seq VALUE;
+</span><span class=""> 3128:         callback: FUNCTION;
+</span><span class=""> 3129:         isa: TYPE_NAME;
+</span><span class=""> 3130:         does: ROLE_NAME;
+</span><span class=""> 3131:         can: METHOD_NAME | seq METHOD_NAME;
+</span><span class=""> 3132:         classisa: TYPE_NAME;
+</span><span class=""> 3133:         subclass: TYPE_NAME;
+</span><span class=""> 3134:         classdoes: ROLE_NAME;
+</span><span class=""> 3135:         classcan: METHOD_NAME | seq METHOD_NAME;
+</span><span class=""> 3136:         element_isa: TYPE_NAME;
+</span><span class=""> 3137:         needs: PARAM_NAME | seq PARAM_NAME;
+</span><span class=""> 3138:         driver: TYPE_NAME;
+</span><span class=""> 3139:         semantic: &#39;unix_timestamp&#39; | &#39;identifier&#39; | &#39;class_name&#39; | &#39;filename&#39;;
+</span><span class=""> 3140:         aliases: seq PARAM_NAME;
+</span><span class=""> 3141:         slurp: &eth;&#157;&#148;&sup1;;
+</span><span class=""> 3142:         position: &acirc;&#132;&#149;&acirc;&#130;&#128;;
+</span><span class=""> 3143:         default: VALUE;
+</span><span class=""> 3144:         transform: FUNCTION;
+</span><span class=""> 3145:         error_msg: STRING
+</span><span class=""> 3146:     ]
+</span><span class=""> 3147: 
+</span><span class=""> 3148:     Schema == PARAM_NAME &acirc;&#135;&cedil; ValidationRule
+</span><span class=""> 3149: 
+</span><span class=""> 3150:     Arguments == PARAM_NAME &acirc;&#135;&cedil; VALUE
+</span><span class=""> 3151: 
+</span><span class=""> 3152:     ValidatedResult == PARAM_NAME &acirc;&#135;&cedil; VALUE
+</span><span class=""> 3153: 
+</span><span class=""> 3154:     &acirc;&#136;&#128; rule: ComplexRule &acirc;&#128;&cent;
+</span><span class=""> 3155:       rule.min &acirc;&#137;&curren; rule.max &acirc;&#136;&sect;
+</span><span class=""> 3156:       &Acirc;&not;((rule.memberof &acirc;&#136;&uml; rule.enum &acirc;&#136;&uml; rule.values) &acirc;&#136;&sect; rule.min) &acirc;&#136;&sect;
+</span><span class=""> 3157:       &Acirc;&not;((rule.memberof &acirc;&#136;&uml; rule.enum &acirc;&#136;&uml; rule.values) &acirc;&#136;&sect; rule.max) &acirc;&#136;&sect;
+</span><span class=""> 3158:       &Acirc;&not;(rule.notmemberof &acirc;&#136;&sect; rule.min) &acirc;&#136;&sect;
+</span><span class=""> 3159:       &Acirc;&not;(rule.notmemberof &acirc;&#136;&sect; rule.max)
+</span><span class=""> 3160: 
+</span><span class=""> 3161:     &acirc;&#136;&#128; schema: Schema; args: Arguments &acirc;&#128;&cent;
+</span><span class=""> 3162:       dom(validate_strict(schema, args)) &acirc;&#138;&#134; dom(schema) &acirc;&#136;&ordf; dom(args)
+</span><span class=""> 3163: 
+</span><span class=""> 3164:     validate_strict: Schema &Atilde;&#151; Arguments &acirc;&#134;&#146; ValidatedResult
+</span><span class=""> 3165: 
+</span><span class=""> 3166:     &acirc;&#136;&#128; schema: Schema; args: Arguments &acirc;&#128;&cent;
+</span><span class=""> 3167:       let result == validate_strict(schema, args) &acirc;&#128;&cent;
+</span><span class=""> 3168:         (&acirc;&#136;&#128; name: dom(schema) &acirc;&#136;&copy; dom(args) &acirc;&#128;&cent;
+</span><span class=""> 3169:           name &acirc;&#136;&#136; dom(result) &acirc;&#135;&#146;
+</span><span class=""> 3170:           type_matches(result(name), schema(name))) &acirc;&#136;&sect;
+</span><span class=""> 3171:         (&acirc;&#136;&#128; name: dom(schema) &acirc;&#128;&cent;
+</span><span class=""> 3172:           &Acirc;&not;optional(schema(name)) &acirc;&#135;&#146; name &acirc;&#136;&#136; dom(args))
+</span><span class=""> 3173: 
+</span><span class=""> 3174:     type_matches: VALUE &Atilde;&#151; ValidationRule &acirc;&#134;&#146; &eth;&#157;&#148;&sup1;
+</span><span class=""> 3175: 
+</span><span class=""> 3176: =head1 EXAMPLE
+</span><span class=""> 3177: 
+</span><span class=""> 3178:     use Params::Get;
+</span><span class=""> 3179:     use Params::Validate::Strict;
+</span><span class=""> 3180: 
+</span><span class=""> 3181:     sub where_am_i
+</span><span class=""> 3182:     {
+</span><span class=""> 3183:         my $params = Params::Validate::Strict::validate_strict({
+</span><span class=""> 3184:             args =&gt; Params::Get::get_params(undef, \@_),
+</span><span class=""> 3185: 	    description =&gt; &#39;Print a string of latitude and longitude&#39;,
+</span><span class=""> 3186: 	    error_msg =&gt; &#39;Latitude is a number between +/- 90, longitude is a number between +/- 180&#39;,
+</span><span class=""> 3187:             members =&gt; {
+</span><span class=""> 3188:                 &#39;latitude&#39; =&gt; {
+</span><span class=""> 3189:                     type =&gt; &#39;number&#39;,
+</span><span class=""> 3190:                     min =&gt; -90,
+</span><span class=""> 3191:                     max =&gt; 90
+</span><span class=""> 3192:                 }, &#39;longitude&#39; =&gt; {
+</span><span class=""> 3193:                     type =&gt; &#39;number&#39;,
+</span><span class=""> 3194:                     min =&gt; -180,
+</span><span class=""> 3195:                     max =&gt; 180
+</span><span class=""> 3196:                 }
+</span><span class=""> 3197:             }
+</span><span class=""> 3198:         });
+</span><span class=""> 3199: 
+</span><span class=""> 3200:         print &#39;You are at &#39;, $params-&gt;{&#39;latitude&#39;}, &#39;, &#39;, $params-&gt;{&#39;longitude&#39;}, &quot;\n&quot;;
+</span><span class=""> 3201:     }
+</span><span class=""> 3202: 
+</span><span class=""> 3203:     where_am_i({ latitude =&gt; 3.14, longitude =&gt; -155 });
+</span><span class=""> 3204: 
+</span><span class=""> 3205: =head1 BUGS
+</span><span class=""> 3206: 
+</span><span class=""> 3207: Known limitations:
+</span><span class=""> 3208: 
+</span><span class=""> 3209: =over 4
+</span><span class=""> 3210: 
+</span><span class=""> 3211: =item * C&lt;semantic =E&lt;gt&gt; &#39;filename&#39;&gt; checks for a single path component only.
+</span><span class=""> 3212: It does not reject characters that are illegal only on some platforms,
+</span><span class=""> 3213: such as C&lt;:&gt; or C&lt;\&gt; on Windows, and does not check that the file exists.
+</span><span class=""> 3214: 
+</span><span class=""> 3215: =item * C&lt;classisa&gt;, C&lt;subclass&gt;, C&lt;classdoes&gt; and C&lt;classcan&gt; require the class to be loaded already;
+</span><span class=""> 3216: use C&lt;driver&gt; to load it first.
+</span><span class=""> 3217: 
+</span><span class=""> 3218: =item * Grammars passed to C&lt;bnf&gt; are cached for the life of the process and never evicted.
+</span><span class=""> 3219: 
+</span><span class=""> 3220: =back
+</span><span class=""> 3221: 
+</span><span class=""> 3222: Please report any other bugs as described in L&lt;/SUPPORT&gt;.
+</span><span class=""> 3223: 
+</span><span class=""> 3224: =head1 SECURITY
+</span><span class=""> 3225: 
+</span><span class=""> 3226: =head2 Taint mode
+</span><span class=""> 3227: 
+</span><span class=""> 3228: This module does B&lt;not&gt; untaint its return values.
+</span><span class=""> 3229: When running under Perl&#39;s taint mode (C&lt;-T&gt;), any value that was derived from
+</span><span class=""> 3230: tainted external input (C&lt;$ENV{}&gt;, C&lt;STDIN&gt;, etc.) will remain tainted in the
+</span><span class=""> 3231: validated result, even if the module accepted it.
+</span><span class=""> 3232: Callers that require untainted values must perform their own regex capture after
+</span><span class=""> 3233: validation, for example:
+</span><span class=""> 3234: 
+</span><span class=""> 3235:     my $validated = validate_strict(%args);
+</span><span class=""> 3236:     my ($safe_name) = ($validated-&gt;{name} =~ /\A([\w\s]+)\z/);
+</span><span class=""> 3237: 
+</span><span class=""> 3238: =head2 User-supplied regex patterns
+</span><span class=""> 3239: 
+</span><span class=""> 3240: The C&lt;matches&gt; rule accepts pre-compiled C&lt;qr//&gt; objects supplied by the caller.
+</span><span class=""> 3241: A pathologically constructed pattern (e.g. C&lt;qr/(a+)+b/&gt;) can cause catastrophic
+</span><span class=""> 3242: backtracking and peg a CPU core when matched against a hostile input value.
+</span><span class=""> 3243: Use possessive quantifiers (C&lt;++&gt;) or atomic groups (C&lt;&lt; (?&gt;...) &gt;&gt;) in any
+</span><span class=""> 3244: C&lt;matches&gt; pattern that will be applied to untrusted data.
+</span><span class=""> 3245: 
+</span><span class=""> 3246: =head2 Error message content
+</span><span class=""> 3247: 
+</span><span class=""> 3248: Error and warning messages produced by this module may include the parameter
+</span><span class=""> 3249: value supplied by the caller.
+</span><span class=""> 3250: The module strips ASCII control characters (including CR and LF) from all
+</span><span class=""> 3251: messages before passing them to the logger or croaking, to prevent log-injection
+</span><span class=""> 3252: and HTTP response-splitting attacks.
+</span><span class=""> 3253: Callers should nevertheless apply their own output encoding before including any
+</span><span class=""> 3254: validated value in an HTTP response, HTML page, or structured log entry.
+</span><span class=""> 3255: 
+</span><span class=""> 3256: =head1 SEE ALSO
+</span><span class=""> 3257: 
+</span><span class=""> 3258: =over 4
+</span><span class=""> 3259: 
+</span><span class=""> 3260: =item * L&lt;Test Dashboard|https://nigelhorne.github.io/Params-Validate-Strict/coverage/&gt;
+</span><span class=""> 3261: 
+</span><span class=""> 3262: =item * L&lt;Data::Processor&gt;
+</span><span class=""> 3263: 
+</span><span class=""> 3264: =item * L&lt;Params::Get&gt;
+</span><span class=""> 3265: 
+</span><span class=""> 3266: =item * L&lt;Params::Smart&gt;
+</span><span class=""> 3267: 
+</span><span class=""> 3268: This is where the ideas for C&lt;aliases&gt;, C&lt;slurp&gt; and C&lt;compile_schema&gt; came from.
+</span><span class=""> 3269: 
+</span><span class=""> 3270: =item * L&lt;Params::Util&gt;
+</span><span class=""> 3271: 
+</span><span class=""> 3272: This is where the ideas for C&lt;regex&gt;, C&lt;handle&gt;, C&lt;arraylike&gt;, C&lt;hashlike&gt;, C&lt;codelike&gt;, C&lt;invocant&gt; came from.
+</span><span class=""> 3273: 
+</span><span class=""> 3274: =item * L&lt;Params::SomeUtil&gt;
+</span><span class=""> 3275: 
+</span><span class=""> 3276: A maintained fork of L&lt;Params::Util&gt; 1.07 with bug fixes.  The same type-predicate ideas apply.
+</span><span class=""> 3277: 
+</span><span class=""> 3278: =item * L&lt;Params::Validate&gt;
+</span><span class=""> 3279: 
+</span><span class=""> 3280: =item * L&lt;Return::Set&gt;
+</span><span class=""> 3281: 
+</span><span class=""> 3282: =item * L&lt;App::Test::Generator&gt;
+</span><span class=""> 3283: 
+</span><span class=""> 3284: =back
+</span><span class=""> 3285: 
+</span><span class=""> 3286: =head1 SUPPORT
+</span><span class=""> 3287: 
+</span><span class=""> 3288: This module is provided as-is without any warranty.
+</span><span class=""> 3289: 
+</span><span class=""> 3290: Please report any bugs or feature requests to C&lt;bug-params-validate-strict at rt.cpan.org&gt;,
+</span><span class=""> 3291: or through the web interface at
+</span><span class=""> 3292: L&lt;http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Params-Validate-Strict&gt;.
+</span><span class=""> 3293: I will be notified, and then you&#39;ll
+</span><span class=""> 3294: automatically be notified of progress on your bug as I make changes.
+</span><span class=""> 3295: 
+</span><span class=""> 3296: You can find documentation for this module with the perldoc command.
+</span><span class=""> 3297: 
+</span><span class=""> 3298:     perldoc Params::Validate::Strict
+</span><span class=""> 3299: 
+</span><span class=""> 3300: You can also look for information at:
+</span><span class=""> 3301: 
+</span><span class=""> 3302: =over 4
+</span><span class=""> 3303: 
+</span><span class=""> 3304: =item * MetaCPAN
+</span><span class=""> 3305: 
+</span><span class=""> 3306: L&lt;https://metacpan.org/dist/Params-Validate-Strict&gt;
+</span><span class=""> 3307: 
+</span><span class=""> 3308: =item * RT: CPAN&#39;s request tracker
+</span><span class=""> 3309: 
+</span><span class=""> 3310: L&lt;https://rt.cpan.org/NoAuth/Bugs.html?Dist=Params-Validate-Strict&gt;
+</span><span class=""> 3311: 
+</span><span class=""> 3312: =item * CPAN Testers&#39; Matrix
+</span><span class=""> 3313: 
+</span><span class=""> 3314: L&lt;http://matrix.cpantesters.org/?dist=Params-Validate-Strict&gt;
+</span><span class=""> 3315: 
+</span><span class=""> 3316: =item * CPAN Testers Dependencies
+</span><span class=""> 3317: 
+</span><span class=""> 3318: L&lt;http://deps.cpantesters.org/?module=Params::Validate::Strict&gt;
+</span><span class=""> 3319: 
+</span><span class=""> 3320: =back
+</span><span class=""> 3321: 
+</span><span class=""> 3322: =head1 LICENSE AND COPYRIGHT
+</span><span class=""> 3323: 
+</span><span class=""> 3324: Copyright 2025-2026 Nigel Horne.
+</span><span class=""> 3325: 
+</span><span class=""> 3326: This program is released under the following licence: GPL2.
+</span><span class=""> 3327: If you use it,
+</span><span class=""> 3328: please let me know.
+</span><span class=""> 3329: 
+</span><span class=""> 3330: =cut
+</span><span class=""> 3331: 
+</span><span class=""> 3332: 1;
+</span><span class=""> 3333: 
+</span><span class=""> 3334: __END__
 </span></pre>
 
 <script>
