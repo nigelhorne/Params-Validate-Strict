@@ -64,5 +64,5 @@ WriteMakefile(
 			}
 		}
 	},
-	MIN_PERL_VERSION	=> '5.026'
+	MIN_PERL_VERSION	=> '5.010'
 );
