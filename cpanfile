@@ -25,7 +25,7 @@ on 'test' => sub {
 	requires 'Test::Compile';
 	requires 'Test::DescribeMe';
 	requires 'Test::Memory::Cycle';
-	requires 'Test::Mockingbird', '0.13';
+	requires 'Test::Mockingbird', '0.15';
 	requires 'Test::Most';
 	requires 'Test::Needs';
 };
