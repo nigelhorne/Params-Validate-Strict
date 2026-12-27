@@ -293,7 +293,7 @@ a.intra-dot:hover { color: #7700bb; }
 <div class="nav"><a href="../../../../index.html">Index</a>
  <a href="Strict/BNF.pm.html">Next ➡</a></div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
-TER1 (Statement): 90.71%<br>
+TER1 (Statement): 90.61%<br>
 TER2 (Branch): 92.51%<br>
 TER3 (LCSAJ): 100.0% (39/39)<br>
 Approximate LCSAJ segments: 975<br>
@@ -3204,9 +3204,9 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2809: 	# \X matches one extended grapheme cluster; Perl&#39;s Unicode tables are kept
 </span><span class=""> 2810: 	# current with each release, correctly handling ZWJ sequences and emoji
 </span><span class=""> 2811: 	# modifier sequences that Unicode::GCString 2013.10 could not.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2812: 	# Before Perl 5.26 the tables split emoji sequences into several clusters.
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2813: 	return scalar(() = $value =~ /\X/g);
-</span><span class=""> 2814: }
+</span><span class=""> 2812: 	# Before Perl 5.26 the tables split emoji sequences into several clusters.
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2813: 	return scalar(() = $value =~ /\X/g);
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2814: }
 </span><span class=""> 2815: 
 </span><span class=""> 2816: sub _apply_nested_defaults {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2817 → 2820 → 2833</span></span> 2817: 	my ($input, $schema) = @_;
@@ -3214,19 +3214,19 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2819: 
 </span><span class=""> 2820: 	foreach my $key (keys %$schema) {
 </span><span class=""> 2821: 		my $rules = $schema-&gt;{$key};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2822: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2823: 		if (ref $rules eq &#39;HASH&#39; &amp;&amp; exists $rules-&gt;{default} &amp;&amp; !exists $result{$key}) {
-</span><span class=""> 2824: 			$result{$key} //= $rules-&gt;{default};
+</span><span class=""> 2822: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2823: 		if (ref $rules eq &#39;HASH&#39; &amp;&amp; exists $rules-&gt;{default} &amp;&amp; !exists $result{$key}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2824: 			$result{$key} //= $rules-&gt;{default};
 </span><span class=""> 2825: 		}
 </span><span class=""> 2826: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2827: 		# Recursively handle nested schema
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2828: 		if((ref $rules eq &#39;HASH&#39;) &amp;&amp; $rules-&gt;{schema} &amp;&amp; (ref $result{$key} eq &#39;HASH&#39;)) {
-</span><span class=""> 2829: 			$result{$key} = _apply_nested_defaults($result{$key}, $rules-&gt;{schema});
+</span><span class=""> 2827: 		# Recursively handle nested schema
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2828: 		if((ref $rules eq &#39;HASH&#39;) &amp;&amp; $rules-&gt;{schema} &amp;&amp; (ref $result{$key} eq &#39;HASH&#39;)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2829: 			$result{$key} = _apply_nested_defaults($result{$key}, $rules-&gt;{schema});
 </span><span class=""> 2830: 		}
 </span><span class=""> 2831: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2832: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2833: 	return \%result;
-</span><span class=""> 2834: }
+</span><span class=""> 2832: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2833: 	return \%result;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2834: }
 </span><span class=""> 2835: 
 </span><span class=""> 2836: sub _validate_relationships {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2837 → 2841 → 0</span></span> 2837: 	my ($validated_args, $relationships, $logger, $description) = @_;
@@ -3235,9 +3235,9 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2840: 
 </span><span class=""> 2841: 	foreach my $rel (@$relationships) {
 </span><span class=""> 2842: 		my $type = $rel-&gt;{type} or next;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2843: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2844: 		if ($type eq &#39;mutually_exclusive&#39;) {
-</span><span class=""> 2845: 			_validate_mutually_exclusive($validated_args, $rel, $logger, $description);
+</span><span class=""> 2843: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2844: 		if ($type eq &#39;mutually_exclusive&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2845: 			_validate_mutually_exclusive($validated_args, $rel, $logger, $description);
 </span><span class=""> 2846: 		} elsif ($type eq &#39;required_group&#39;) {
 </span><span class=""> 2847: 			_validate_required_group($validated_args, $rel, $logger, $description);
 </span><span class=""> 2848: 		} elsif ($type eq &#39;conditional_requirement&#39;) {
@@ -3257,13 +3257,13 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2862: sub _validate_mutually_exclusive {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2863 → 2870 → 0</span></span> 2863: 	my ($args, $rel, $logger, $description) = @_;
 </span><span class=""> 2864: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2865: 	my @params = @{$rel-&gt;{params} || []};
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2866: 	return unless @params &gt;= 2;
-</span><span class=""> 2867: 
+</span><span class=""> 2865: 	my @params = @{$rel-&gt;{params} || []};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2866: 	return unless @params &gt;= 2;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2867: 
 </span><span class=""> 2868: 	my @present = grep { _param_defined($args, $_) } @params;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2869: 
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class=""> 2870: 	if (@present &gt; 1) {
-</span><span class=""> 2871: 		my $msg = $rel-&gt;{description} || &#39;Cannot specify both &#39; . join(&#39; and &#39;, @present);
+</span><span class=""> 2869: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2870: 	if (@present &gt; 1) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class=""> 2871: 		my $msg = $rel-&gt;{description} || &#39;Cannot specify both &#39; . join(&#39; and &#39;, @present);
 </span><span class=""> 2872: 		_error($logger, &quot;$description: $msg&quot;);
 </span><span class=""> 2873: 	}
 </span><span class=""> 2874: }
@@ -3271,13 +3271,13 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2876: sub _validate_required_group {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">2877 → 2884 → 0</span></span> 2877: 	my ($args, $rel, $logger, $description) = @_;
 </span><span class=""> 2878: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2879: 	my @params = @{$rel-&gt;{params} || []};
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2880: 	return unless @params &gt;= 2;
-</span><span class=""> 2881: 
+</span><span class=""> 2879: 	my @params = @{$rel-&gt;{params} || []};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2880: 	return unless @params &gt;= 2;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2881: 
 </span><span class=""> 2882: 	my @present = grep { _param_defined($args, $_) } @params;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2883: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2884: 	if (@present == 0) {
-</span><span class=""> 2885: 		my $msg = $rel-&gt;{description} ||
+</span><span class=""> 2883: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2884: 	if (@present == 0) {
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 2885: 		my $msg = $rel-&gt;{description} ||
 </span><span class=""> 2886: 			&#39;Must specify at least one of: &#39; . join(&#39;, &#39;, @params);
 </span><span class=""> 2887: 		_error($logger, &quot;$description: $msg&quot;);
 </span><span class=""> 2888: 	}
@@ -3289,13 +3289,13 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2894: 	my $if_param = $rel-&gt;{if} or return;
 </span><span class=""> 2895: 	my $then_param = $rel-&gt;{then_required} or return;
 </span><span class=""> 2896: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2897: 	# If the condition parameter is present and defined
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2898: 	if (_param_defined($args, $if_param)) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2899: 		# Check if it&#39;s truthy (for booleans and general values)
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2900: 		if ($args-&gt;{$if_param}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2901: 			# Then the required parameter must also be present
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2902: 			unless (_param_defined($args, $then_param)) {
-</span><span class=""> 2903: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param is required&quot;;
+</span><span class=""> 2897: 	# If the condition parameter is present and defined
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2898: 	if (_param_defined($args, $if_param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2899: 		# Check if it&#39;s truthy (for booleans and general values)
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2900: 		if ($args-&gt;{$if_param}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2901: 			# Then the required parameter must also be present
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2902: 			unless (_param_defined($args, $then_param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2903: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param is required&quot;;
 </span><span class=""> 2904: 				_error($logger, &quot;$description: $msg&quot;);
 </span><span class=""> 2905: 			}
 </span><span class=""> 2906: 		}
@@ -3308,10 +3308,10 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2913: 	my $param = $rel-&gt;{param} or return;
 </span><span class=""> 2914: 	my $requires = $rel-&gt;{requires} or return;
 </span><span class=""> 2915: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2916: 	# If param is present, requires must also be present
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2917: 	if (_param_defined($args, $param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2918: 		unless (_param_defined($args, $requires)) {
-</span><span class=""> 2919: 			my $msg = $rel-&gt;{description} || &quot;$param requires $requires to be specified&quot;;
+</span><span class=""> 2916: 	# If param is present, requires must also be present
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2917: 	if (_param_defined($args, $param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2918: 		unless (_param_defined($args, $requires)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2919: 			my $msg = $rel-&gt;{description} || &quot;$param requires $requires to be specified&quot;;
 </span><span class=""> 2920: 			_error($logger, &quot;$description: $msg&quot;);
 </span><span class=""> 2921: 		}
 </span><span class=""> 2922: 	}
@@ -3326,29 +3326,29 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2931: 	my $value = $rel-&gt;{value};
 </span><span class=""> 2932: 	return unless defined $value;
 </span><span class=""> 2933: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2934: 	# If the condition parameter is present and truthy
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2935: 	if (_param_defined($args, $if_param) &amp;&amp; $args-&gt;{$if_param}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2936: 		# Check if the then parameter exists
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2937: 		if (_param_defined($args, $then_param)) {
-</span><span class=""> 2938: 			my $actual = $args-&gt;{$then_param};
+</span><span class=""> 2934: 	# If the condition parameter is present and truthy
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2935: 	if (_param_defined($args, $if_param) &amp;&amp; $args-&gt;{$if_param}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2936: 		# Check if the then parameter exists
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2937: 		if (_param_defined($args, $then_param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2938: 			my $actual = $args-&gt;{$then_param};
 </span><span class=""> 2939: 			my $valid = 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2940: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2941: 			if ($operator eq &#39;==&#39;) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2942: 				$valid = ($actual == $value);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2943: 			} elsif ($operator eq &#39;!=&#39;) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2944: 				$valid = ($actual != $value);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2945: 			} elsif ($operator eq &#39;&lt;&#39;) {
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2946: 				$valid = ($actual &lt; $value);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2947: 			} elsif ($operator eq &#39;&lt;=&#39;) {
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2948: 				$valid = ($actual &lt;= $value);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2949: 			} elsif ($operator eq &#39;&gt;&#39;) {
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2950: 				$valid = ($actual &gt; $value);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2951: 			} elsif ($operator eq &#39;&gt;=&#39;) {
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2952: 				$valid = ($actual &gt;= $value);
-</span><span class=""> 2953: 			}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2954: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2955: 			unless ($valid) {
-</span><span class=""> 2956: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param must be $operator $value (got $actual)&quot;;
+</span><span class=""> 2940: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2941: 			if ($operator eq &#39;==&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2942: 				$valid = ($actual == $value);
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2943: 			} elsif ($operator eq &#39;!=&#39;) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2944: 				$valid = ($actual != $value);
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2945: 			} elsif ($operator eq &#39;&lt;&#39;) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2946: 				$valid = ($actual &lt; $value);
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2947: 			} elsif ($operator eq &#39;&lt;=&#39;) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2948: 				$valid = ($actual &lt;= $value);
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2949: 			} elsif ($operator eq &#39;&gt;&#39;) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2950: 				$valid = ($actual &gt; $value);
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2951: 			} elsif ($operator eq &#39;&gt;=&#39;) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2952: 				$valid = ($actual &gt;= $value);
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""> 2953: 			}
+</span><span class=""> 2954: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2955: 			unless ($valid) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2956: 				my $msg = $rel-&gt;{description} || &quot;When $if_param is specified, $then_param must be $operator $value (got $actual)&quot;;
 </span><span class=""> 2957: 				_error($logger, &quot;$description: $msg&quot;);
 </span><span class=""> 2958: 			}
 </span><span class=""> 2959: 		}
@@ -3363,12 +3363,12 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2968: 	my $then_param = $rel-&gt;{then_required} or return;
 </span><span class=""> 2969: 	return unless defined $equals;
 </span><span class=""> 2970: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2971: 	# If the parameter has the specific value
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2972: 	if (_param_defined($args, $if_param)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2973: 		if ($args-&gt;{$if_param} eq $equals) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2974: 			# Then the required parameter must be present
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2975: 			unless (_param_defined($args, $then_param)) {
-</span><span class=""> 2976: 				my $msg = $rel-&gt;{description} ||
+</span><span class=""> 2971: 	# If the parameter has the specific value
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2972: 	if (_param_defined($args, $if_param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2973: 		if ($args-&gt;{$if_param} eq $equals) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2974: 			# Then the required parameter must be present
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 2975: 			unless (_param_defined($args, $then_param)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 2976: 				my $msg = $rel-&gt;{description} ||
 </span><span class=""> 2977: 					&quot;When $if_param equals &#39;$equals&#39;, $then_param is required&quot;;
 </span><span class=""> 2978: 				_error($logger, &quot;$description: $msg&quot;);
 </span><span class=""> 2979: 			}
@@ -3408,22 +3408,22 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 3013: 	my $entry = $_pvs_memberof_cache{$ckey};
 </span><span class=""> 3014: 
 </span><span class=""> 3015: 	# Stale check: if the weak ref is dead the list was freed and its address
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."> 3016: 	# may have been reused by a different list - discard the cached hash.
+</span><span class=""> 3016: 	# may have been reused by a different list - discard the cached hash.
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."> 3017: 	if(defined($entry) &amp;&amp; !defined($entry-&gt;[0])) {
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
-				<li><b>COND_INV_3016_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
+				<li><b>COND_INV_3017_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class=""> 3017: 	if(defined($entry) &amp;&amp; !defined($entry-&gt;[0])) {
-</span><span class=""> 3018: 		delete $_pvs_memberof_cache{$ckey};
+<span class=""> 3018: 		delete $_pvs_memberof_cache{$ckey};
 </span><span class=""> 3019: 		$entry = undef;
 </span><span class=""> 3020: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3021: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3022 → 3022 → 3039</span></span> 3022: 	unless(defined $entry) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3023: 		my $lookup;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3024: 		if($is_numeric) {
-</span><span class=""> 3025: 			# Normalise to numeric value so &quot;1&quot; and &quot;1.0&quot; hash identically.
+</span><span class=""> 3021: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3022 → 3022 → 3039</span></span> 3022: 	unless(defined $entry) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3023: 		my $lookup;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3024: 		if($is_numeric) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3025: 			# Normalise to numeric value so &quot;1&quot; and &quot;1.0&quot; hash identically.
 </span><span class=""> 3026: 			$lookup = { map { ($_ + 0) =&gt; 1 } @{$list} };
 </span><span class=""> 3027: 		} elsif($is_icase) {
 </span><span class=""> 3028: 			$lookup = { map { lc($_) =&gt; 1 } @{$list} };
@@ -3437,18 +3437,18 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 3036: 		$entry = $_pvs_memberof_cache{$ckey};
 </span><span class=""> 3037: 	}
 </span><span class=""> 3038: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3039: 	my $lookup = $entry-&gt;[1];
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3040: 	return $is_numeric ? exists($lookup-&gt;{$value + 0})
-</span><span class=""> 3041: 	     : $is_icase   ? exists($lookup-&gt;{lc($value)})
+</span><span class=""> 3039: 	my $lookup = $entry-&gt;[1];
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3040: 	return $is_numeric ? exists($lookup-&gt;{$value + 0})
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3041: 	     : $is_icase   ? exists($lookup-&gt;{lc($value)})
 </span><span class=""> 3042: 	     :               exists($lookup-&gt;{$value});
 </span><span class=""> 3043: }
 </span><span class=""> 3044: 
 </span><span class=""> 3045: # Return true when $args-&gt;{$param} is both present (exists) and defined.
 </span><span class=""> 3046: sub _param_defined
 </span><span class=""> 3047: {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3048: 	my ($args, $param) = @_;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3049: 	return exists($args-&gt;{$param}) &amp;&amp; defined($args-&gt;{$param});
-</span><span class=""> 3050: }
+</span><span class=""> 3048: 	my ($args, $param) = @_;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3049: 	return exists($args-&gt;{$param}) &amp;&amp; defined($args-&gt;{$param});
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 3050: }
 </span><span class=""> 3051: 
 </span><span class=""> 3052: # Called from code paths that path analysis shows can never run.  If one ever
 </span><span class=""> 3053: # does, fail loudly rather than carry on with undefined behaviour.
@@ -3457,9 +3457,9 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">3056 → 3060 → 3063</span></span> 3056: 	my $logger = shift;
 </span><span class=""> 3057: 	my @call_details = caller(0);
 </span><span class=""> 3058: 	my $message = &#39;BUG: this code should not be reachable.  Please report it to the maintainer&#39;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3059: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3060: 	if($logger) {
-</span><span class=""> 3061: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
+</span><span class=""> 3059: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3060: 	if($logger) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3061: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
 </span><span class=""> 3062: 	}
 </span><span class=""> 3063: 	Carp::croak(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
 </span><span class=""> 3064: }
@@ -3473,9 +3473,9 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 3072: 	# when user-supplied values appear in the message.
 </span><span class=""> 3073: 	$message =~ s/[[:cntrl:]]/ /g;
 </span><span class=""> 3074: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3075: 	my @call_details = caller(0);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3076: 	if($logger) {
-</span><span class=""> 3077: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
+</span><span class=""> 3075: 	my @call_details = caller(0);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3076: 	if($logger) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3077: 		$logger-&gt;error(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
 </span><span class=""> 3078: 	}
 </span><span class=""> 3079: 	Carp::croak(__PACKAGE__, &#39; line &#39;, $call_details[2], &quot;: $message&quot;);
 </span><span class=""> 3080: }
@@ -3487,9 +3487,9 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 3086: 	my $message = join(&#39;&#39;, @_);
 </span><span class=""> 3087: 	# Strip ASCII control characters to prevent log-injection / CRLF attacks.
 </span><span class=""> 3088: 	$message =~ s/[[:cntrl:]]/ /g;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3089: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3090: 	if($logger) {
-</span><span class=""> 3091: 		$logger-&gt;warn(__PACKAGE__, &quot;: $message&quot;);
+</span><span class=""> 3089: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 3090: 	if($logger) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 3091: 		$logger-&gt;warn(__PACKAGE__, &quot;: $message&quot;);
 </span><span class=""> 3092: 	} else {
 </span><span class=""> 3093: 		Carp::carp(__PACKAGE__, &quot;: $message&quot;);
 </span><span class=""> 3094: 	}
